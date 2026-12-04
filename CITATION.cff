@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the repository and the upstream methodological references in THIRD_PARTY_NOTICES.md."
+title: "ECHO: Differentiable Hydrology with Active Root-Zone Storage"
+type: software
+authors:
+  - family-names: Poonia
+    given-names: Hemant
+    affiliation: Indian Institute of Technology Gandhinagar
+repository-code: "https://github.com/pooniahemant/diff_hydro"
+url: "https://pooniahemant.github.io/research.html"
+abstract: "Research implementation of a differentiable, closed rainfall-runoff model with snow, active root-zone storage, groundwater and learned routing."
+keywords:
+  - differentiable hydrology
+  - rainfall-runoff
+  - water balance
+  - CAMELS-US
+  - PyTorch
