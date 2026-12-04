@@ -7,7 +7,7 @@ authors:
     given-names: Hemant
     affiliation: Indian Institute of Technology Gandhinagar
 repository-code: "https://github.com/pooniahemant/diff_hydro"
-url: "https://pooniahemant.github.io/research.html"
+url: "https://pooniahemant.github.io/echo.html"
 abstract: "Research implementation of a differentiable, closed rainfall-runoff model with snow, active root-zone storage, groundwater and learned routing."
 keywords:
   - differentiable hydrology
