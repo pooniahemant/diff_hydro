@@ -1,0 +1,5 @@
+ECHO research repository — licensing notice
+
+The standalone hydrological implementation was exported from a workflow based on MHPI HydroDL/dPLHBVrelease. It is not offered under a blanket MIT license. The upstream non-commercial conditions apply to inherited and derivative code. See LICENSES/HydroDL.txt.
+
+New original repository documentation, architecture illustrations and benchmark visualization artwork in README.md, docs/, figures/architecture.svg and figures/skill_closure.svg are available under the MIT license in LICENSES/MIT.txt to the extent the project author holds the relevant rights. This does not grant rights to third-party source code, datasets, model weights, or underlying scientific results. See THIRD_PARTY_NOTICES.md.
