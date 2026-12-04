@@ -8,7 +8,7 @@
 
 **Hemant Poonia** · IIT Gandhinagar
 
-[Academic website](https://pooniahemant.github.io/research.html) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Quick start](#quick-start) · [Citation](CITATION.cff)
+[ECHO project website](https://pooniahemant.github.io/echo.html) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Quick start](#quick-start) · [Citation](CITATION.cff)
 
 </div>
 
