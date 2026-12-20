@@ -1,4 +1,4 @@
-ECHO research repository — licensing notice
+EcoHydroGrad research repository — licensing notice
 
 The standalone hydrological implementation was exported from a workflow based on MHPI HydroDL/dPLHBVrelease. It is not offered under a blanket MIT license. The upstream non-commercial conditions apply to inherited and derivative code. See LICENSES/HydroDL.txt.
 

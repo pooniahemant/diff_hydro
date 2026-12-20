@@ -1,4 +1,4 @@
-# ECHO Model Physics
+# EcoHydroGrad Model Physics
 
 This package exports the closed Model 6 variant:
 

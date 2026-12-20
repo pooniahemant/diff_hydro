@@ -1,6 +1,6 @@
 <div align="center">
 
-# ECHO · Differentiable Hydrology
+# EcoHydroGrad · Differentiable Hydrology
 
 **Learning regionalized rainfall–runoff dynamics with an explicit, closed water balance**
 
@@ -8,17 +8,17 @@
 
 **Hemant Poonia** · IIT Gandhinagar
 
-[ECHO project website](https://pooniahemant.github.io/echo.html) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Quick start](#quick-start) · [Citation](CITATION.cff)
+[EcoHydroGrad project website](https://pooniahemant.github.io/ecohydrograd.html) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Quick start](#quick-start) · [Citation](CITATION.cff)
 
 </div>
 
-ECHO is a differentiable conceptual rainfall–runoff model combining a snow module, SIMHYD-inspired partitioning, active root-zone storage, groundwater recession and learned routing. The scientific objective is to evaluate the trade-off between streamflow prediction skill and physical water-balance closure, rather than optimize discharge scores alone.
+EcoHydroGrad is a differentiable conceptual rainfall–runoff model combining a snow module, SIMHYD-inspired partitioning, active root-zone storage, groundwater recession and learned routing. The scientific objective is to evaluate the trade-off between streamflow prediction skill and physical water-balance closure, rather than optimize discharge scores alone.
 
-![ECHO architecture: learned parameters, physical states, runoff routing and differentiable training](figures/architecture.svg)
+![EcoHydroGrad architecture: learned parameters, physical states, runoff routing and differentiable training](figures/architecture.svg)
 
 ## Results at a glance
 
-| Metric (median over 671 basins unless stated) | Closed ECHO, epoch 100 | Soft-gate reference |
+| Metric (median over 671 basins unless stated) | Closed EcoHydroGrad, epoch 100 | Soft-gate reference |
 |---|---:|---:|
 | NSE | 0.6848 | 0.7199 |
 | KGE | 0.6430 | 0.7503 |
@@ -53,6 +53,8 @@ The archived FLUXCOM and GRACE comparison includes 164 valid basins: median NSE 
 [Storage-capacity interpretation](figures/storage_capacity.png) · [Example hydrograph](figures/example_hydrograph.png) · [Architecture comparison table](results/architecture_comparison.csv)
 
 ## Quick start
+
+The public model name is EcoHydroGrad. The existing `ECHO_model/` directory, `echo_model` Python imports and archived experiment filenames are retained for backward compatibility.
 
 Python 3.10+ recommended. Install dependencies and run the existing five-basin demonstration on CPU:
 

@@ -1,6 +1,6 @@
 # Evaluation and scientific limitations
 
-The main archived run covers 671 CAMELS-US basins. Daily streamflow is assessed over October 1995–September 2010 following training from October 1980–September 1995. The reported closed ECHO checkpoint is epoch 100; the comparison run is the archived soft-gate reference. These runs were not matched in every training setting, so the comparison is an empirical trade-off, not a controlled causal ablation.
+The main archived run covers 671 CAMELS-US basins. Daily streamflow is assessed over October 1995–September 2010 following training from October 1980–September 1995. The reported closed EcoHydroGrad checkpoint is epoch 100; the comparison run is the archived soft-gate reference. These runs were not matched in every training setting, so the comparison is an empirical trade-off, not a controlled causal ablation.
 
 | Metric | Closed | Soft gate |
 |---|---:|---:|
@@ -17,7 +17,7 @@ Source: [archived summary](../ECHO_model/results/ep100_benchmark/summary_compare
 
 ## Architecture evaluation
 
-[Original comparison table](../results/architecture_comparison.csv) includes closed ECHO, soft-gate, minimal active root-zone and dynamic groundwater variants. Checkpoints and training budgets differ; do not treat this as a controlled ablation. Earlier [HBV](../results/hbv_ep10_summary.csv) and [Model 6](../results/model6_ep30_summary.csv) results are kept separately, not presented as the same checkpoint.
+[Original comparison table](../results/architecture_comparison.csv) includes closed EcoHydroGrad, soft-gate, minimal active root-zone and dynamic groundwater variants. Checkpoints and training budgets differ; do not treat this as a controlled ablation. Earlier [HBV](../results/hbv_ep10_summary.csv) and [Model 6](../results/model6_ep30_summary.csv) results are kept separately, not presented as the same checkpoint.
 
 ## Independent products
 

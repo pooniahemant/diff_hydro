@@ -1,4 +1,4 @@
-# Standalone ECHO implementation
+# Standalone EcoHydroGrad implementation
 
 See the [project overview](../README.md), [architecture](../docs/architecture.md), [evaluation](../docs/evaluation.md) and [reproducibility notes](../docs/reproducibility.md).
 

@@ -18,7 +18,7 @@ from echo_model.train import train_model
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Train standalone ECHO model")
+    p = argparse.ArgumentParser(description="Train standalone EcoHydroGrad model")
     p.add_argument("--mode", choices=["demo", "camels"], default="demo")
     p.add_argument("--data-root", default=str(Path(__file__).resolve().parents[1] / "demo_data"))
     p.add_argument("--out-dir", default=str(Path(__file__).resolve().parents[1] / "outputs" / "demo_run"))

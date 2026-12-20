@@ -17,7 +17,7 @@ from echo_model.train_utils import get_device
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Evaluate standalone ECHO model")
+    p = argparse.ArgumentParser(description="Evaluate standalone EcoHydroGrad model")
     p.add_argument("--mode", choices=["demo", "camels"], default="demo")
     p.add_argument("--data-root", default=str(Path(__file__).resolve().parents[1] / "demo_data"))
     p.add_argument("--checkpoint", required=True)
