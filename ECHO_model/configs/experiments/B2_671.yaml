@@ -1,0 +1,8 @@
+name: B2_671
+description: "B2 (= B_ak: B with theta_alpha_k log-uniform on [0.01, 10]) trained on all 671 CAMELS basins; batch 100 x 60 updates per epoch keeps the per-basin sample budget of the 32-basin protocol"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, ak_range: [0.01, 10.0], ak_scale: log}
+data_cache: data_cache/camels671
+runs_dir: runs671
+train: {batch: 100, iters_per_epoch: 60}

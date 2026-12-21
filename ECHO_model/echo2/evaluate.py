@@ -337,8 +337,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=str(ROOT / "results" / "echo2" / "runs"))
     ap.add_argument("--out", default=str(ROOT / "results" / "echo2" / "eval"))
+    ap.add_argument("--cache", default=None, help="data cache directory (default: the 32-basin cache)")
     a = ap.parse_args()
-    data = Camels32()
+    data = Camels32(a.cache) if a.cache else Camels32()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, store = [], []

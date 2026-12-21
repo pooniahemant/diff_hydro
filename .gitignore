@@ -10,3 +10,6 @@ ECHO_model/results/echo2/**/predictions.npz
 ECHO_model/results/echo2/smoke/**/*.pt
 ECHO_model/results/echo2/smoke_eval/
 ECHO_model/results/echo2/eval_prelim/
+# 671-basin data array (~ hundreds of MB; rebuild with: python -m echo2.data_build --basins basin_sets/camels671_ids.txt --out-dir data_cache/camels671)
+ECHO_model/data_cache/camels671/dataset.npz
+ECHO_model/data_cache/camels671_build.log

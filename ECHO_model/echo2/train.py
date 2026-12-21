@@ -115,7 +115,7 @@ def train(cfg, out_dir, seed, device="cpu", threads=1, smoke=False, cv_fold=None
     tc, lc = dict(cfg["train"]), cfg["loss"]
     if smoke:
         tc.update(epochs=2, iters_per_epoch=3, cache_every=1)
-    data = Camels32()
+    data = Camels32(ROOT / cfg["data_cache"]) if cfg.get("data_cache") else Camels32()
     model = build_model(cfg, data.arr["attrs_norm"].shape[1]).to(device)
     (out_dir / "config_resolved.json").write_text(json.dumps({"config": cfg, "seed": seed, "train": tc, "cv_fold": cv_fold,
                                                               "model": model.config_dict()}, indent=1, default=str))
@@ -198,7 +198,7 @@ def main():
     ap.add_argument("--cv-fold", type=int, default=None, help="blocked cross-validation fold (0-2), see data.CV_BLOCKS")
     a = ap.parse_args()
     cfg = load_config(a.config)
-    tag = "smoke" if a.smoke else ("cv" if a.cv_fold is not None else "runs")
+    tag = "smoke" if a.smoke else ("cv" if a.cv_fold is not None else cfg.get("runs_dir", "runs"))
     run = f"{cfg['name']}_f{a.cv_fold}_s{a.seed}" if a.cv_fold is not None else f"{cfg['name']}_s{a.seed}"
     out = a.out or ROOT / "results" / "echo2" / tag / run
     train(cfg, out, a.seed, a.device, a.threads, a.smoke, a.cv_fold)

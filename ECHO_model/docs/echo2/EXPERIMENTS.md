@@ -115,3 +115,21 @@ Round 2 (exploratory, motivated by round 1):
 * Recession errors are significantly smaller, and log-flow NSE is +0.028 (p = 10⁻⁴).
 
 It is adopted, post hoc, as **B2** (`configs/experiments/B2.yaml`, identical to B_ak apart from the name). B2's official-split results are the runs `B_ak_s1–3`; its cross-validation runs are `results/echo2/cv/B_ak_f*_s*`. Details are in RESULTS.md §11.
+
+## 5. Stage 3: B2 on all 671 CAMELS basins (protocol fixed before launch)
+
+The 671-basin training was launched at the user's request (2026-12-21), after review of the 32-basin results.
+
+* **Model.** B2 (`configs/experiments/B2_671.yaml`), with physics and parameter ranges identical to B2/B_ak.
+* **Data.** `data_cache/camels671` is built with the same `data_build.py` pipeline as the 32-basin cache, from `basin_sets/camels671_ids.txt` (all CAMELS basins; none excluded).
+* **Periods and loss.** As in §2: spin-up 1995–2001, test WY2002–2005, training WY2006–2014, `RmseLossComb(0.25)`, cached-state protocol, final checkpoint evaluated.
+* **Budget.**
+  * Batch 100 basins × 60 updates per epoch × 100 epochs = 6000 updates.
+  * Each basin is sampled about 894 times, against about 900 in the 32-basin protocol (16 × 18 × 100 / 32). The per-basin budget is therefore kept; only the batch size changes (100, as in dPL CAMELS studies, instead of 16).
+* **Seeds.** 3 seeds, one CPU thread each (about 1 s per update).
+* **Evaluation.** `echo2.evaluate --cache data_cache/camels671`, with the same metrics as the 32-basin runs, plus `echo2.figures671`:
+  * NSE/KGE maps and CDFs;
+  * ET scatter plots against FLUXCOM, GLEAM and P − Q.
+
+  Results are reported with the RESULTS.md conventions.
+* **Caveat.** There is no spatial hold-out (all 671 basins are trained). The test is temporal only, as for the 32-basin experiments.
