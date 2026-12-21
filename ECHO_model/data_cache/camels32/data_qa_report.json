@@ -1,0 +1,447 @@
+{
+  "swe": {
+    "n_basins_in_table": 664,
+    "n_basins_with_any_value": 410,
+    "spearman_mean_swe_vs_frac_snow": -0.5601378491254361,
+    "spearman_mean_swe_vs_elevation": -0.1771559359198729,
+    "largest_mean_swe_basins": [
+      {
+        "basin_id": "09480000",
+        "mean": 247.126,
+        "max": 1064.916,
+        "frac_snow": 0.008,
+        "gauge_lat": 31.355,
+        "gauge_lon": -110.59
+      },
+      {
+        "basin_id": "11230500",
+        "mean": 106.28,
+        "max": 793.02,
+        "frac_snow": 0.903,
+        "gauge_lat": 37.339,
+        "gauge_lon": -118.973
+      },
+      {
+        "basin_id": "09484600",
+        "mean": 79.611,
+        "max": 418.778,
+        "frac_snow": 0.01,
+        "gauge_lat": 32.036,
+        "gauge_lon": -110.678
+      },
+      {
+        "basin_id": "08378500",
+        "mean": 75.577,
+        "max": 363.285,
+        "frac_snow": 0.45,
+        "gauge_lat": 35.708,
+        "gauge_lon": -105.683
+      },
+      {
+        "basin_id": "09505800",
+        "mean": 60.824,
+        "max": 294.155,
+        "frac_snow": 0.284,
+        "gauge_lat": 34.539,
+        "gauge_lon": -111.694
+      }
+    ],
+    "decision": "QUARANTINED: basin-mean SWE is negatively related to snow fraction and maximal in low-snow Arizona basins, which indicates a basin-to-grid mapping error. Not used as a target or for evaluation; raw NSIDC-0719 data must be re-aggregated before SWE can be used."
+  },
+  "lai": {
+    "observed_fraction": {
+      "spinup": 0.24827498197555542,
+      "test": 0.2908324897289276,
+      "train": 0.2999695837497711
+    },
+    "gap_length_days_quantiles_p50_p90_p99_max": [
+      2.0,
+      10.0,
+      40.0,
+      3097.0
+    ],
+    "nan_days_total": 64,
+    "nan_dates": [
+      "1999-10-15",
+      "2000-11-06"
+    ],
+    "note": "Gap-filled values come from a random forest dominated by linear interpolation of CDR observations (feature importance 0.84). NaN days are linearly interpolated in the loader."
+  },
+  "net_radiation_fao56_vs_era5land": {
+    "DJF": {
+      "bias_wm2": 10.634614944458008,
+      "pearson_r": 0.9182861082565758
+    },
+    "MAM": {
+      "bias_wm2": 7.114370822906494,
+      "pearson_r": 0.8202410033761833
+    },
+    "JJA": {
+      "bias_wm2": -12.749710083007812,
+      "pearson_r": 0.7101240987310347
+    },
+    "SON": {
+      "bias_wm2": -1.6939857006072998,
+      "pearson_r": 0.9610327917467265
+    }
+  },
+  "water_balance_wy2002_2014": [
+    {
+      "basin_id": "01451800",
+      "P_mm_yr": 1362.9000244140625,
+      "Q_mm_yr": 712.7000122070312,
+      "P_minus_Q": 650.2000122070312,
+      "ET_fluxcom": 591.7999877929688,
+      "ET_gleam": 606.0,
+      "PET_hargreaves": 1018.2999877929688,
+      "fluxcom_minus_PminusQ": -58.5,
+      "runoff_ratio": 0.5
+    },
+    {
+      "basin_id": "01518862",
+      "P_mm_yr": 1157.699951171875,
+      "Q_mm_yr": 453.20001220703125,
+      "P_minus_Q": 704.4000244140625,
+      "ET_fluxcom": 476.8999938964844,
+      "ET_gleam": 561.2000122070312,
+      "PET_hargreaves": 925.7000122070312,
+      "fluxcom_minus_PminusQ": -227.5,
+      "runoff_ratio": 0.4000000059604645
+    },
+    {
+      "basin_id": "01591400",
+      "P_mm_yr": 1257.4000244140625,
+      "Q_mm_yr": 414.5,
+      "P_minus_Q": 842.9000244140625,
+      "ET_fluxcom": 718.9000244140625,
+      "ET_gleam": 696.5,
+      "PET_hargreaves": 1062.0,
+      "fluxcom_minus_PminusQ": -124.0,
+      "runoff_ratio": 0.30000001192092896
+    },
+    {
+      "basin_id": "02064000",
+      "P_mm_yr": 1147.5,
+      "Q_mm_yr": 274.79998779296875,
+      "P_minus_Q": 872.7000122070312,
+      "ET_fluxcom": 661.4000244140625,
+      "ET_gleam": 708.7000122070312,
+      "PET_hargreaves": 1200.300048828125,
+      "fluxcom_minus_PminusQ": -211.3000030517578,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "02298123",
+      "P_mm_yr": 1398.9000244140625,
+      "Q_mm_yr": 394.8999938964844,
+      "P_minus_Q": 1003.9000244140625,
+      "ET_fluxcom": 1023.0999755859375,
+      "ET_gleam": 911.5,
+      "PET_hargreaves": 1579.5,
+      "fluxcom_minus_PminusQ": 19.200000762939453,
+      "runoff_ratio": 0.30000001192092896
+    },
+    {
+      "basin_id": "02464000",
+      "P_mm_yr": 1581.5,
+      "Q_mm_yr": 563.5999755859375,
+      "P_minus_Q": 1017.9000244140625,
+      "ET_fluxcom": 744.7999877929688,
+      "ET_gleam": 791.4000244140625,
+      "PET_hargreaves": 1350.199951171875,
+      "fluxcom_minus_PminusQ": -273.1000061035156,
+      "runoff_ratio": 0.4000000059604645
+    },
+    {
+      "basin_id": "02464146",
+      "P_mm_yr": 1522.199951171875,
+      "Q_mm_yr": 539.2999877929688,
+      "P_minus_Q": 982.9000244140625,
+      "ET_fluxcom": 754.5,
+      "ET_gleam": 808.2999877929688,
+      "PET_hargreaves": 1357.300048828125,
+      "fluxcom_minus_PminusQ": -228.39999389648438,
+      "runoff_ratio": 0.4000000059604645
+    },
+    {
+      "basin_id": "04122200",
+      "P_mm_yr": 988.0,
+      "Q_mm_yr": 389.29998779296875,
+      "P_minus_Q": 598.7000122070312,
+      "ET_fluxcom": 537.4000244140625,
+      "ET_gleam": 616.9000244140625,
+      "PET_hargreaves": 935.0999755859375,
+      "fluxcom_minus_PminusQ": -61.20000076293945,
+      "runoff_ratio": 0.4000000059604645
+    },
+    {
+      "basin_id": "05412500",
+      "P_mm_yr": 980.9000244140625,
+      "Q_mm_yr": 307.8999938964844,
+      "P_minus_Q": 673.0,
+      "ET_fluxcom": 608.7000122070312,
+      "ET_gleam": 570.2999877929688,
+      "PET_hargreaves": 951.5999755859375,
+      "fluxcom_minus_PminusQ": -64.30000305175781,
+      "runoff_ratio": 0.30000001192092896
+    },
+    {
+      "basin_id": "05487980",
+      "P_mm_yr": 1013.0999755859375,
+      "Q_mm_yr": 273.5,
+      "P_minus_Q": 739.5999755859375,
+      "ET_fluxcom": 680.5,
+      "ET_gleam": 576.4000244140625,
+      "PET_hargreaves": 1032.4000244140625,
+      "fluxcom_minus_PminusQ": -59.20000076293945,
+      "runoff_ratio": 0.30000001192092896
+    },
+    {
+      "basin_id": "06311000",
+      "P_mm_yr": 532.2999877929688,
+      "Q_mm_yr": 219.39999389648438,
+      "P_minus_Q": 312.8999938964844,
+      "ET_fluxcom": 337.0,
+      "ET_gleam": 341.0,
+      "PET_hargreaves": 720.5999755859375,
+      "fluxcom_minus_PminusQ": 24.0,
+      "runoff_ratio": 0.4000000059604645
+    },
+    {
+      "basin_id": "06404000",
+      "P_mm_yr": 520.5,
+      "Q_mm_yr": 37.79999923706055,
+      "P_minus_Q": 482.70001220703125,
+      "ET_fluxcom": 396.6000061035156,
+      "ET_gleam": 494.1000061035156,
+      "PET_hargreaves": 944.5,
+      "fluxcom_minus_PminusQ": -86.0,
+      "runoff_ratio": 0.10000000149011612
+    },
+    {
+      "basin_id": "06440200",
+      "P_mm_yr": 452.1000061035156,
+      "Q_mm_yr": 17.100000381469727,
+      "P_minus_Q": 435.0,
+      "ET_fluxcom": 342.6000061035156,
+      "ET_gleam": 439.6000061035156,
+      "PET_hargreaves": 1113.0999755859375,
+      "fluxcom_minus_PminusQ": -92.4000015258789,
+      "runoff_ratio": 0.0
+    },
+    {
+      "basin_id": "06452000",
+      "P_mm_yr": 476.70001220703125,
+      "Q_mm_yr": 20.600000381469727,
+      "P_minus_Q": 456.1000061035156,
+      "ET_fluxcom": 398.29998779296875,
+      "ET_gleam": 499.3999938964844,
+      "PET_hargreaves": 1098.5999755859375,
+      "fluxcom_minus_PminusQ": -57.79999923706055,
+      "runoff_ratio": 0.0
+    },
+    {
+      "basin_id": "07060710",
+      "P_mm_yr": 1420.9000244140625,
+      "Q_mm_yr": 315.70001220703125,
+      "P_minus_Q": 1105.300048828125,
+      "ET_fluxcom": 679.0,
+      "ET_gleam": 781.5999755859375,
+      "PET_hargreaves": 1227.0,
+      "fluxcom_minus_PminusQ": -426.29998779296875,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "07151500",
+      "P_mm_yr": 827.9000244140625,
+      "Q_mm_yr": 110.5,
+      "P_minus_Q": 717.4000244140625,
+      "ET_fluxcom": 609.9000244140625,
+      "ET_gleam": 646.7999877929688,
+      "PET_hargreaves": 1274.0,
+      "fluxcom_minus_PminusQ": -107.5,
+      "runoff_ratio": 0.10000000149011612
+    },
+    {
+      "basin_id": "07180500",
+      "P_mm_yr": 942.7999877929688,
+      "Q_mm_yr": 215.60000610351562,
+      "P_minus_Q": 727.2000122070312,
+      "ET_fluxcom": 618.7000122070312,
+      "ET_gleam": 627.4000244140625,
+      "PET_hargreaves": 1191.0,
+      "fluxcom_minus_PminusQ": -108.5,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "07315200",
+      "P_mm_yr": 759.2000122070312,
+      "Q_mm_yr": 22.100000381469727,
+      "P_minus_Q": 737.0,
+      "ET_fluxcom": 644.0,
+      "ET_gleam": 561.2999877929688,
+      "PET_hargreaves": 1429.9000244140625,
+      "fluxcom_minus_PminusQ": -93.0,
+      "runoff_ratio": 0.0
+    },
+    {
+      "basin_id": "07373000",
+      "P_mm_yr": 1495.0,
+      "Q_mm_yr": 364.29998779296875,
+      "P_minus_Q": 1130.699951171875,
+      "ET_fluxcom": 830.7999877929688,
+      "ET_gleam": 803.5,
+      "PET_hargreaves": 1409.800048828125,
+      "fluxcom_minus_PminusQ": -299.8999938964844,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "08025500",
+      "P_mm_yr": 1399.0,
+      "Q_mm_yr": 349.6000061035156,
+      "P_minus_Q": 1049.4000244140625,
+      "ET_fluxcom": 835.2000122070312,
+      "ET_gleam": 800.5999755859375,
+      "PET_hargreaves": 1414.800048828125,
+      "fluxcom_minus_PminusQ": -214.1999969482422,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "08196000",
+      "P_mm_yr": 674.9000244140625,
+      "Q_mm_yr": 72.4000015258789,
+      "P_minus_Q": 602.5,
+      "ET_fluxcom": 748.5,
+      "ET_gleam": 502.29998779296875,
+      "PET_hargreaves": 1501.699951171875,
+      "fluxcom_minus_PminusQ": 146.0,
+      "runoff_ratio": 0.10000000149011612
+    },
+    {
+      "basin_id": "08269000",
+      "P_mm_yr": 521.7999877929688,
+      "Q_mm_yr": 112.0999984741211,
+      "P_minus_Q": 409.70001220703125,
+      "ET_fluxcom": 505.5,
+      "ET_gleam": 422.79998779296875,
+      "PET_hargreaves": 943.9000244140625,
+      "fluxcom_minus_PminusQ": 95.69999694824219,
+      "runoff_ratio": 0.20000000298023224
+    },
+    {
+      "basin_id": "08271000",
+      "P_mm_yr": 587.0,
+      "Q_mm_yr": 319.5,
+      "P_minus_Q": 267.6000061035156,
+      "ET_fluxcom": 434.8999938964844,
+      "ET_gleam": 384.3999938964844,
+      "PET_hargreaves": 817.5,
+      "fluxcom_minus_PminusQ": 167.39999389648438,
+      "runoff_ratio": 0.5
+    },
+    {
+      "basin_id": "10234500",
+      "P_mm_yr": 634.7000122070312,
+      "Q_mm_yr": 168.5,
+      "P_minus_Q": 466.20001220703125,
+      "ET_fluxcom": 374.1000061035156,
+      "ET_gleam": 355.20001220703125,
+      "PET_hargreaves": 877.7000122070312,
+      "fluxcom_minus_PminusQ": -92.0999984741211,
+      "runoff_ratio": 0.30000001192092896
+    },
+    {
+      "basin_id": "11237500",
+      "P_mm_yr": 951.4000244140625,
+      "Q_mm_yr": 620.7000122070312,
+      "P_minus_Q": 330.70001220703125,
+      "ET_fluxcom": 649.0999755859375,
+      "ET_gleam": 412.5,
+      "PET_hargreaves": 864.0999755859375,
+      "fluxcom_minus_PminusQ": 318.29998779296875,
+      "runoff_ratio": 0.699999988079071
+    },
+    {
+      "basin_id": "11532500",
+      "P_mm_yr": 2002.9000244140625,
+      "Q_mm_yr": 2025.699951171875,
+      "P_minus_Q": -22.799999237060547,
+      "ET_fluxcom": 647.2999877929688,
+      "ET_gleam": 631.4000244140625,
+      "PET_hargreaves": 809.4000244140625,
+      "fluxcom_minus_PminusQ": 670.0999755859375,
+      "runoff_ratio": 1.0
+    },
+    {
+      "basin_id": "12013500",
+      "P_mm_yr": 2567.5,
+      "Q_mm_yr": 1798.199951171875,
+      "P_minus_Q": 769.4000244140625,
+      "ET_fluxcom": 536.7999877929688,
+      "ET_gleam": 637.5999755859375,
+      "PET_hargreaves": 812.0,
+      "fluxcom_minus_PminusQ": -232.60000610351562,
+      "runoff_ratio": 0.699999988079071
+    },
+    {
+      "basin_id": "12082500",
+      "P_mm_yr": 2542.699951171875,
+      "Q_mm_yr": 2079.699951171875,
+      "P_minus_Q": 463.0,
+      "ET_fluxcom": 497.20001220703125,
+      "ET_gleam": 524.4000244140625,
+      "PET_hargreaves": 695.2000122070312,
+      "fluxcom_minus_PminusQ": 34.20000076293945,
+      "runoff_ratio": 0.800000011920929
+    },
+    {
+      "basin_id": "12145500",
+      "P_mm_yr": 2186.39990234375,
+      "Q_mm_yr": 1537.5999755859375,
+      "P_minus_Q": 648.7999877929688,
+      "ET_fluxcom": 520.0,
+      "ET_gleam": 664.2000122070312,
+      "PET_hargreaves": 762.2999877929688,
+      "fluxcom_minus_PminusQ": -128.8000030517578,
+      "runoff_ratio": 0.699999988079071
+    },
+    {
+      "basin_id": "12414500",
+      "P_mm_yr": 1334.4000244140625,
+      "Q_mm_yr": 762.4000244140625,
+      "P_minus_Q": 572.0,
+      "ET_fluxcom": 514.9000244140625,
+      "ET_gleam": 494.0,
+      "PET_hargreaves": 798.0,
+      "fluxcom_minus_PminusQ": -57.20000076293945,
+      "runoff_ratio": 0.6000000238418579
+    },
+    {
+      "basin_id": "13240000",
+      "P_mm_yr": 1122.699951171875,
+      "Q_mm_yr": 943.2000122070312,
+      "P_minus_Q": 179.5,
+      "ET_fluxcom": 383.6000061035156,
+      "ET_gleam": 301.1000061035156,
+      "PET_hargreaves": 797.9000244140625,
+      "fluxcom_minus_PminusQ": 204.0,
+      "runoff_ratio": 0.800000011920929
+    },
+    {
+      "basin_id": "13338500",
+      "P_mm_yr": 864.4000244140625,
+      "Q_mm_yr": 258.79998779296875,
+      "P_minus_Q": 605.5999755859375,
+      "ET_fluxcom": 480.70001220703125,
+      "ET_gleam": 475.20001220703125,
+      "PET_hargreaves": 916.0999755859375,
+      "fluxcom_minus_PminusQ": -124.9000015258789,
+      "runoff_ratio": 0.30000001192092896
+    }
+  ],
+  "water_balance_summary": {
+    "median_fluxcom_minus_PminusQ_mm_yr": -89.04999923706055,
+    "median_gleam_minus_PminusQ_mm_yr": -96.10000610351562,
+    "n_basins_fluxcom_exceeds_P": 1
+  }
+}

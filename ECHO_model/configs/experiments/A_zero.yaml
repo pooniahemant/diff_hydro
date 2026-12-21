@@ -1,0 +1,4 @@
+name: A_zero
+description: "ECHO v1 with its original protocol (zero storage at the start of every 365-day warm-up), common period"
+model: v1
+train: {init: zero}

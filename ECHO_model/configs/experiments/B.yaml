@@ -1,0 +1,5 @@
+name: B
+description: "ECHO + corrected Blougouras equations (Eq. 3 published alpha, Eq. 4 capacity, logistic g, Text S2 sequencing, fast/slow inaccessible stores S4-S8), Hargreaves PET demand, static interception"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0}

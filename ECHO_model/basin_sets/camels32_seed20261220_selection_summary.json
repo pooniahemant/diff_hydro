@@ -1,0 +1,60 @@
+{
+  "seed": 20261220,
+  "n": 32,
+  "train_window": [
+    "2005-10-01",
+    "2014-09-30"
+  ],
+  "test_window": [
+    "2001-10-01",
+    "2005-09-30"
+  ],
+  "min_q_valid_fraction": 0.9,
+  "filters": {
+    "n_camels": 671,
+    "n_complete_attributes": 671,
+    "n_after_area_error_filter": 605,
+    "n_after_pet_lai_filter": 605,
+    "n_eligible": 560
+  },
+  "selection_uses_model_performance": false,
+  "geology_selected": {
+    "Siliciclastic sedimentary rocks": 11,
+    "Metamorphics": 6,
+    "Carbonate sedimentary rocks": 4,
+    "Unconsolidated sediments": 4,
+    "Mixed sedimentary rocks": 2,
+    "Acid plutonic rocks": 2,
+    "Intermediate plutonic rocks": 1,
+    "Pyroclastics": 1,
+    "Intermediate volcanic rocks": 1
+  },
+  "geology_population": {
+    "Siliciclastic sedimentary rocks": 191,
+    "Unconsolidated sediments": 95,
+    "Metamorphics": 94,
+    "Carbonate sedimentary rocks": 69,
+    "Basic volcanic rocks": 35,
+    "Acid plutonic rocks": 34,
+    "Mixed sedimentary rocks": 23,
+    "Acid volcanic rocks": 9,
+    "Intermediate volcanic rocks": 4,
+    "Intermediate plutonic rocks": 3,
+    "Pyroclastics": 2,
+    "Basic plutonic rocks": 1
+  },
+  "area_km2_selected_quantiles": [
+    15.8,
+    134.7,
+    332.3,
+    707.6,
+    25791.0
+  ],
+  "area_km2_population_quantiles": [
+    4.0,
+    150.7,
+    368.2,
+    851.9,
+    25791.0
+  ]
+}

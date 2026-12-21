@@ -1,0 +1,5 @@
+name: A_v2
+description: "ECHO v1 equations re-implemented in the v2 code (exact operators, no dynamic head, no drift term); isolates operator/head effects from equation changes"
+model: v2
+step: {alpha_form: preprint, et_demand: pet, et_stress: linear, use_lai_dynamic: false, interception: static, inaccessible: echo_partition, spill_before_et: false}
+model_cfg: {ops: exact, capacity_form: direct}

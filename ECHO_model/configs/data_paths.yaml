@@ -1,0 +1,16 @@
+# Local data roots used by the echo2 pipeline. Edit for another machine.
+camels_root: /home/mircore/Desktop/diff_hydro/raw_data/Camels
+camels_attr_dir: /home/mircore/Desktop/diff_hydro/raw_data/Camels/camels_attributes_v2.0/camels_attributes_v2.0
+daymet_dir: /home/mircore/Desktop/diff_hydro/raw_data/Camels/basin_timeseries_v1p2_metForcing_obsFlow/basin_dataset_public_v1p2/basin_mean_forcing/daymet
+usgs_dir: /home/mircore/Desktop/diff_hydro/raw_data/Camels/basin_timeseries_v1p2_metForcing_obsFlow/basin_dataset_public_v1p2/usgs_streamflow
+size_error_list: /home/mircore/Desktop/diff_hydro/raw_data/Camels/basin_timeseries_v1p2_metForcing_obsFlow/basin_dataset_public_v1p2/basin_size_errors_10_percent.txt
+basin_shapefile: /home/mircore/Desktop/diff_hydro/raw_data/Camels/basin_timeseries_v1p2_metForcing_obsFlow/basin_dataset_public_v1p2/shapefiles/merge/basinset_gf_nhru.shp
+pet_dir: /home/mircore/Desktop/diff_hydro/raw_data/data/pet_harg/daymet
+lai_gapfilled_csv: /home/mircore/Desktop/diff_hydro/raw_data/ECO_HYBRID/NOAA_LAI_CDR_671_DAILY/lai_cdr_daily_basin_671_gapfilled_rf.csv
+swe_parquet: /home/mircore/Desktop/diff_hydro/raw_data/data_processed/ecohbv/basin_daily_swe_1996_2020.parquet
+gleam_parquet: /home/mircore/Desktop/diff_hydro/raw_data/data_processed/ecohbv/basin_et_gleam_2001_2020.parquet
+esacci_parquet: /home/mircore/Desktop/diff_hydro/raw_data/data_processed/ecohbv/basin_sm_esa_cci_2001_2020.parquet
+fluxcom_raw_dir: /home/mircore/Desktop/diff_hydro/raw_data/ECO_HYBRID/ECO_INPUTS_2020/fluxcom_xbase_et/raw
+grace_jpl_nc: /home/mircore/Desktop/diff_hydro/raw_data/ECO_HYBRID/ECO_INPUTS_2020/grace_jpl/raw/GRCTellus.JPL.200204_202603.GLO.RL06.3M.MSCNv04CRI.nc
+era5_monthly_rad_parquet: /home/mircore/Desktop/diff_hydro/raw_data/ECO_HYBRID/ECO_INPUTS_2020/derived_forcing/caravan_era5land_radiation_vpd_monthly_671.parquet
+gleam_raw_dir: /home/mircore/Desktop/diff_hydro/raw_data/IndependentValidationDownloads/raw/gleam4/monthly

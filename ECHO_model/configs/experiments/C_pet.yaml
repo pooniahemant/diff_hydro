@@ -1,0 +1,5 @@
+name: C_pet
+description: "C with Hargreaves PET demand instead of Rn/lambda (separates the LAI effect from the radiation-demand effect)"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: true, interception: lai, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0}
