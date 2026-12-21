@@ -10,6 +10,7 @@ Branch `echo2-blougouras-physics`; baseline tagged `echo-v1-baseline` (unchanged
 | [EQUATIONS.md](EQUATIONS.md) | Every ECHO v2 equation, parameter ranges, changes from v1, approximations |
 | [DATA.md](DATA.md) | Basin selection, data sources and processing, missing or deficient data |
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Experiment definitions, common protocol, reproducibility; §4: stage-2 decision rules (written before the runs) and outcomes |
+| [MODEL_B2_README.md](MODEL_B2_README.md) | B2 for presentations: equations, inputs, outputs, training, corrected equations v1 → v2, figure list |
 | [RESULTS.md](RESULTS.md) | 32-basin results, interpretation, negative results, recommendation; §11: stage 2 (B → B2); §12: B2 on all 671 basins |
 
 Code: `echo2/`

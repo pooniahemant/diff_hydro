@@ -343,8 +343,7 @@ All invariants hold for B2:
 
 **Outputs.**
 * `results/echo2/eval671/` (metrics_basin, summary, storage_params_closure, summary_fig671_B2_671)
-* `results/echo2/figures671/fig671_01_skill` (NSE/KGE maps and CDFs)
-* `results/echo2/figures671/fig671_02_et_scatter`
+* `results/echo2/figures671/fig671_01` … `fig671_10`: NSE and KGE maps, ET correlation maps, ET scatter, hydrographs, skill vs climate, capacity, Budyko, baseflow, GRACE (list in MODEL_B2_README.md §8)
 
 ### 12.1 Discharge skill
 
@@ -379,7 +378,7 @@ This is the known weakness of daily bucket models in ephemeral, flashy rivers. I
 * The 32-basin set is stratified, not representative, so the two numbers do not measure the same thing.
 * The NSE values are not comparable with published CAMELS benchmarks without matching the periods, forcing and protocol. None is claimed.
 
-### 12.2 Evapotranspiration (fig671_02)
+### 12.2 Evapotranspiration (fig671_03, fig671_04)
 
 Mean annual ET is computed over WY2002–2014, using only months where both products are available.
 
