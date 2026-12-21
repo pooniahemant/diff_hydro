@@ -101,8 +101,7 @@ def fig_skill(df, data, exp):
         ax2 = fig.add_subplot(gs[1, k])
         cdf(ax2, tr[met].to_numpy(), f"train WY2006-2014 (median {np.nanmedian(tr[met]):.2f})", LIGHT, "--")
         cdf(ax2, v, f"test WY2002-2005 (median {np.nanmedian(v):.2f})", ACCENT, "-")
-        if met == "NSE":
-            ax2.axvline(0, color="black", lw=0.6)
+        ax2.axvline(0, color=LIGHT, lw=0.6, ls=":", zorder=0)
         ax2.set_xlim(-1, 1)
         ax2.set_xlabel(f"{met} (values < -1 drawn at -1)")
         ax2.set_ylabel(f"Fraction of {data.nb} basins" if k == 0 else "")
@@ -158,7 +157,8 @@ def fig_et(data, exp, seeds):
     qcov = np.isfinite(qo).mean(1)
     pq = np.where(qcov > 0.9, P - np.nanmean(qo, 1) * 365.25, np.nan)
     sim_full = np.nansum(et_m * data.month_ndays[mi][None, :], 1) / data.month_ndays[mi].sum() * 365.25
-    lim = (0, 1250)
+    top = np.nanmax(np.concatenate([sim, fxa, gla, pq, sim_full]))
+    lim = (0, 100 * np.ceil(top * 1.03 / 100))
     fig, axs = plt.subplots(2, 2, figsize=(7.2, 7.0))
     res = {}
     res["fluxcom"] = et_panel(axs[0, 0], fxa, sim, "FLUXCOM X-BASE ET (mm/yr)", "a  Mean annual ET vs FLUXCOM", lim)

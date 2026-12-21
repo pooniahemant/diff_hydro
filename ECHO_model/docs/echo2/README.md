@@ -10,7 +10,7 @@ Branch `echo2-blougouras-physics`; baseline tagged `echo-v1-baseline` (unchanged
 | [EQUATIONS.md](EQUATIONS.md) | Every ECHO v2 equation, parameter ranges, changes from v1, approximations |
 | [DATA.md](DATA.md) | Basin selection, data sources and processing, missing or deficient data |
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Experiment definitions, common protocol, reproducibility; §4: stage-2 decision rules (written before the runs) and outcomes |
-| [RESULTS.md](RESULTS.md) | 32-basin results, interpretation, negative results, recommendation; §11: stage 2 (B → B2) |
+| [RESULTS.md](RESULTS.md) | 32-basin results, interpretation, negative results, recommendation; §11: stage 2 (B → B2); §12: B2 on all 671 basins |
 
 Code: `echo2/`
 * `physics.py`: daily step
@@ -31,4 +31,8 @@ bash scripts/run_echo2_32basins.sh     # 21 runs, plus D_et, D_tws, B_drift_stro
 bash scripts/run_echo2_stage2.sh round1 && bash scripts/run_echo2_stage2.sh cvB && bash scripts/run_echo2_stage2.sh cvBak
 python -m echo2.evaluate && python -m echo2.stats && python -m echo2.cv_eval
 python -m echo2.sensitivity B_s1 C_s1 D_s1 B_ak_s1 && python -m echo2.figures
+# B2 on all 671 basins (data_cache/camels671 built with data_build; ~2 h for 3 seeds on CPU)
+bash scripts/run_echo2_671.sh
+python -m echo2.evaluate --runs results/echo2/runs671 --out results/echo2/eval671 --cache data_cache/camels671
+python -m echo2.figures671
 ```

@@ -331,3 +331,108 @@ All invariants hold for B2:
    * B2 is post hoc (§11.3).
    * Its NSE is not better than B's; the gains are in low flows, log flows and recession shape.
    * With 32 basins, differences below about 0.01 NSE are not resolvable.
+
+## 12. B2 on all 671 CAMELS basins (temporal test WY2002–2005)
+
+**Setup.**
+* Run at the user's request after reviewing the 32-basin results.
+* Config `configs/experiments/B2_671.yaml`: B2 physics unchanged, batch 100, 60 iterations per epoch, 100 epochs, 3 seeds, CPU.
+* Same train (WY2006–2014) and test (WY2002–2005) split as before.
+* **This is a temporal test only.** All 671 basins are in training, so there is no spatial (ungauged-basin) hold-out.
+* No basin was excluded. The 62 basins whose polygon and GAGES-II areas differ by more than 10 % are included (`data_cache/camels671/data_qa_report.json`).
+
+**Outputs.**
+* `results/echo2/eval671/` (metrics_basin, summary, storage_params_closure, summary_fig671_B2_671)
+* `results/echo2/figures671/fig671_01_skill` (NSE/KGE maps and CDFs)
+* `results/echo2/figures671/fig671_02_et_scatter`
+
+### 12.1 Discharge skill
+
+| | Test WY2002–2005 | Train WY2006–2014 |
+|---|---|---|
+| NSE median (seed range) | 0.684 (0.681–0.686) | 0.714 (0.714–0.715) |
+| KGE median (seed range) | 0.713 (0.701–0.719) | 0.752 (0.740–0.761) |
+| NSE log Q | 0.650 | 0.650 |
+| Basins with NSE > 0.5 / < 0 | 76 % / 7.6 % (51) | 82 % / 2.5 % |
+| PBIAS / FHV / FLV (%) | −4.1 / −13.1 / +37 | −3.2 / −12.1 / +43 |
+| Low-flow bias (%) | +40 | +54 |
+
+The seed spread is small (≤ 0.006 NSE), much smaller than on 32 basins. The train–test gap is 0.03 NSE.
+
+**Where the model fails.** Skill falls steeply with aridity (CAMELS PET/P):
+
+| PET/P | n | NSE | KGE |
+|---|---|---|---|
+| ≤ 0.75 | 214 | 0.74 | 0.78 |
+| 0.75–1.0 | 222 | 0.69 | 0.74 |
+| 1.0–1.5 | 108 | 0.57 | 0.63 |
+| > 1.5 | 127 | 0.27 | 0.26 |
+
+* The 85 basins with runoff ratio < 0.1 have a median NSE of 0.05.
+* 36 of the 51 basins with test NSE < 0 are in this group (71 %).
+* Snow-dominated basins (frac_snow ≥ 0.3) do better than rain-dominated ones (NSE 0.75 vs 0.67).
+
+This is the known weakness of daily bucket models in ephemeral, flashy rivers. It matches the event-runoff gap identified on 32 basins (§11.5, item 2).
+
+**Comparison with the 32-basin run.**
+* The 671-basin test median (0.684) is close to the 32-basin B2 value (0.699, seed range 0.68–0.72).
+* The 32-basin set is stratified, not representative, so the two numbers do not measure the same thing.
+* The NSE values are not comparable with published CAMELS benchmarks without matching the periods, forcing and protocol. None is claimed.
+
+### 12.2 Evapotranspiration (fig671_02)
+
+Mean annual ET is computed over WY2002–2014, using only months where both products are available.
+
+| Reference | n | r | bias (mm/yr) | RMSE (mm/yr) |
+|---|---|---|---|---|
+| FLUXCOM X-BASE | 671 | 0.82 | +88 | 161 |
+| GLEAM v4.3a | 671 | 0.87 | +76 | 141 |
+| P − Q observed (Q coverage > 90 %) | 653 | 0.91 | +26 | 121 |
+| Monthly vs FLUXCOM | 104 676 basin-months | 0.83 | +0.24 mm/d | 0.74 mm/d |
+
+* The median basin ET-anomaly NSE is 0.79 against FLUXCOM and 0.72 against GLEAM.
+* Interception is still too high: the bias against GLEAM E_i is +109 mm/yr (32 basins: +78).
+* FLUXCOM and GLEAM are model products, not basin observations, and FLUXCOM is known to lie below P − Q. The positive bias against both products should therefore not be read as model error alone. The water-balance bias (+26 mm/yr) is the most direct check.
+
+**Outliers in the water-balance panel.** Two groups of basins sit away from the 1:1 line.
+* **Above the line at small P − Q.**
+  * 38 basins have P − Q < 250 mm/yr. Most are wet Pacific Northwest, Cascade and Rocky Mountain snow basins (USGS regions 12 and 14) with an observed runoff ratio of 0.9–1.4.
+  * Observed Q close to or above the forcing precipitation points to precipitation undercatch, or orographic underestimation, in the forcing.
+  * B2 has no precipitation multiplier, so it cannot produce Q > P. It under-predicts discharge there (PBIAS −10 to −40 %), and its ET sits above P − Q.
+  * This is a forcing limitation, not an ET-process error.
+* **Below the line.** About 20 basins with P − Q of 600–1000 mm/yr, where B2 under-evaporates (simulated Q too high). These were not examined individually.
+
+**Monthly ET (panel d).** In some dry-season months FLUXCOM is 2–4 mm/d while B2 is near zero. These are water-limited months where the bucket is empty. Whether FLUXCOM (upscaled from flux towers through remote-sensing and meteorological predictors, with no explicit soil water balance) or the model is closer to reality cannot be decided from these data.
+
+### 12.3 Storage, recession and numerics
+
+Values are per-basin medians over seeds, then the median over the 671 basins.
+
+| | Observed | B2 (671) | B2 (32, §11.4) |
+|---|---|---|---|
+| b on observed recession days | 1.22 | 1.46 | 1.59 |
+| k_low (low-flow recession ratio) | 0.939 | 0.974 | 0.984 |
+| BFI | 0.426 | 0.380 | 0.404 |
+| carry-over b | 0.109 | 0.080 | 0.083 |
+| GRACE TWSA r | – | 0.80 | 0.81 |
+| θcap / realized capacity (mm) | – | 288 / 200 | 302 / 230 |
+| ρ(realized capacity, mean LAI) | – | 0.31 | 0.58 |
+| ρ(realized capacity, aridity) | – | **+0.16** | −0.36 |
+
+* **The capacity–aridity relation found on 32 basins does not hold on 671 basins.** The sign reverses (+0.16, and +0.06 for θcap). The LAI relation weakens but stays positive (θcap: 0.53; it is built into B26 Eq. 4). The −0.36 in §11.4 should be read as a small-sample result, not a property of B2.
+* Baseflow still recedes too slowly (k_low 0.974 vs 0.939), as on 32 basins.
+* GRACE: neighbouring basins share mascons, so the 671 r values are not independent. GRACE is not used as a per-basin observation.
+* Numerics:
+  * maximum |closure| is 0.76 mm over 19 years in float32;
+  * minimum state is 0 in every basin;
+  * all outputs are finite;
+  * no training step was skipped in any seed.
+* Groundwater drift: 27 basins have a slow-store trend of more than 10 mm/yr (minimum −117 mm/yr). This points to spin-up drift in very slow components. It is flagged here and was not investigated further.
+
+### 12.4 Caveats
+
+1. Temporal test only, with no spatial hold-out. Skill in ungauged basins is unknown.
+2. B2 was chosen post hoc on 32 basins (§11.3). The 671-basin run is the first application of a fixed configuration and was not tuned here.
+3. The forcing is not corrected for precipitation undercatch. This affects about 40 high-runoff-ratio basins.
+4. The 62 basins with area mismatch are included. The SWE table remains quarantined and is not used.
+5. The ET references are model products (§12.2).
