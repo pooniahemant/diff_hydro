@@ -8,4 +8,6 @@ launch () { OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nohup python -m echo2.train "con
             > "results/echo2/runs/$1_s$2.log" 2>&1 & }
 for s in 1 2 3; do for e in A B C C_pet D; do launch "$e" "$s"; done; done
 for e in A_zero A_v2 B_smooth B_direct B_drift B_zero; do launch "$e" 1; done
+# added after the first results (see EXPERIMENTS.md): D-term ablations and a strong drift penalty
+for e in D_et D_tws B_drift_strong; do launch "$e" 1; done
 wait

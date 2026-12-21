@@ -179,8 +179,13 @@ def evaluate_run(pred, data, name, seed):
             sps, sps_max, nfs = low_flow_spells(s, thr)
             bo, ko = recession(o)
             bs, ks = recession(s)
+            lowdays = np.isfinite(o) & (o <= np.nanpercentile(o, 30))
+            lfb = 100 * (s[lowdays].sum() - o[lowdays].sum()) / max(o[lowdays].sum(), 1e-6)
+            qm_o = pd.Series(o, index=data.dates[sl]).resample("ME").mean().to_numpy()
+            qm_s = pd.Series(s, index=data.dates[sl]).resample("ME").mean().to_numpy()
             r = dict(run=name, exp=name.rsplit("_s", 1)[0], seed=seed, period=period, basin=b,
                      NSE=nse(o, s), KGE=kge(o, s), logNSE=log_nse(o, s), PBIAS=pbias(o, s), FHV=fhv, FLV=flv, FMS=fms,
+                     LowFlowBias=float(lfb), NSE_monthly=nse(qm_o, qm_s),
                      spell_mean_obs=spo, spell_mean_sim=sps, spell_max_obs=spo_max, spell_max_sim=sps_max,
                      spell_n_obs=nfo, spell_n_sim=nfs, rec_b_obs=bo, rec_b_sim=bs, rec_k_obs=ko, rec_k_sim=ks,
                      BFI_obs=bfi(o), BFI_sim=bfi(s))
@@ -240,6 +245,16 @@ def evaluate_run(pred, data, name, seed):
         if "process_residual" in pred:
             d["v1_process_residual_abs_sum_mm"] = float(np.abs(pred["process_residual"][i]).sum())
             d["v1_process_residual_sum_mm"] = float(pred["process_residual"][i].sum())
+        # inter-annual memory: Q_y = a P_y + b P_{y-1} + c over WY2002-2014 (obs vs sim); b/a = carry-over ratio
+        wy = data.dates.year + (data.dates.month >= 10)
+        yrs = np.arange(2002, 2015)
+        Py = np.array([np.nanmean(data.arr["prcp"][i][wy == y]) for y in yrs]) * 365.25
+        Ppy = np.array([np.nanmean(data.arr["prcp"][i][wy == y - 1]) for y in yrs]) * 365.25
+        X = np.c_[Py, Ppy, np.ones_like(Py)]
+        for lab, q in [("obs", data.arr["q_obs"][i]), ("sim", pred["Q"][i])]:
+            Qy = np.array([np.nanmean(q[wy == y]) for y in yrs]) * 365.25
+            coef = np.linalg.lstsq(X, Qy, rcond=None)[0]
+            d[f"carry_a_{lab}"], d[f"carry_b_{lab}"] = float(coef[0]), float(coef[1])
         mins = {k: float(pred[k][i].min()) for k in pred if k.startswith("S_")}
         d["min_state_mm"] = min(mins.values())
         d["min_Q_unrouted"] = float(pred["Q_unrouted"][i].min())
@@ -248,7 +263,7 @@ def evaluate_run(pred, data, name, seed):
     return rows, store
 
 
-def summarise(df, metrics=("NSE", "KGE", "logNSE", "PBIAS", "FHV", "FLV")):
+def summarise(df, metrics=("NSE", "KGE", "logNSE", "NSE_monthly", "PBIAS", "FHV", "FLV", "LowFlowBias")):
     out = []
     for (exp, period), g in df.groupby(["exp", "period"]):
         per_seed = g.groupby("seed")[list(metrics)].median()

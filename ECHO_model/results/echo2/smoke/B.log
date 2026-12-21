@@ -1,0 +1,5 @@
+/home/mircore/Desktop/echo_work/diff_hydro_echo/ECHO_model/echo2/train.py:169: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  acc["loss"].append(float(loss))
+[B s1] ep 1 loss 2.4455 q 2.4455 skipped 0
+[B s1] ep 2 loss 1.8852 q 1.8852 skipped 0

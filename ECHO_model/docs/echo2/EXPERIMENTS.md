@@ -17,6 +17,11 @@ All configurations are in `configs/experiments/*.yaml`. Run everything with `scr
 | B_direct | ECHO v2 | B with θcap learned directly in [10, 1500] mm (no Eq. 4 prior) | 1 |
 | B_drift | ECHO v2 | B + v1 storage-drift regulariser (weight 1e-3) | 1 |
 | B_zero | ECHO v2 | B with zero storage at the start of every warm-up | 1 |
+| B_drift_strong | ECHO v2 | B + drift regulariser at weight 1.0 (1000 × v1), to test whether drift penalties suppress memory | 1 |
+| D_et | ECHO v2 | D without the TWSA term (Q + ET) | 1 |
+| D_tws | ECHO v2 | D without the ET term (Q + TWSA) | 1 |
+
+The C_pet/C split, B_drift_strong and D_et/D_tws were added after the first results (D's discharge degradation and the drift question) to isolate causes; they use the same protocol.
 
 The C_pet/C split is an addition to the requested A–D sequence. It separates the effect of dynamic LAI from the effect of changing the demand from Hargreaves PET to Rn/λ.
 

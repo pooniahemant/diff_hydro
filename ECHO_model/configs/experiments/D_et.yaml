@@ -1,0 +1,6 @@
+name: D_et
+description: "Ablation of D: Q + monthly FLUXCOM ET anomalies only (w = 0.5), no TWSA term"
+model: v2
+step: {alpha_form: published, et_demand: rn, et_stress: logistic, use_lai_dynamic: true, interception: lai, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0}
+loss: {w_et: 0.5, w_tws: 0.0}

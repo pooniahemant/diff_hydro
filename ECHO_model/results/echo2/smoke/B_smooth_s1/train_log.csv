@@ -1,0 +1,3 @@
+epoch,loss,loss_q,loss_et,loss_tws,aux,skipped,seconds
+1,2.4454561869303384,2.4454561869303384,nan,nan,0.0,0,4.8
+2,1.8851786454518635,1.8851786454518635,nan,nan,0.0,0,4.9

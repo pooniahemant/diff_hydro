@@ -11,6 +11,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.dates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -25,7 +26,7 @@ INK, MID, LIGHT, ACCENT = "#1a1a1a", "#5e5e5e", "#8c8c8c", "#257de0"
 STYLE = {  # experiment -> (colour, linestyle, marker)
     "A": (LIGHT, "-", "o"), "B": (MID, "--", "s"), "C_pet": (MID, ":", "^"), "C": (INK, "-.", "D"), "D": (ACCENT, "-", "v"),
     "A_zero": (LIGHT, ":", "o"), "A_v2": (LIGHT, "--", "x"), "B_smooth": (MID, "-", "+"), "B_direct": (MID, "-.", "s"),
-    "B_drift": (MID, ":", "s"), "B_zero": (MID, (0, (1, 3)), "s"),
+    "B_drift": (MID, ":", "s"), "B_zero": (MID, (0, (1, 3)), "s"), "D_et": (ACCENT, "--", "v"), "D_tws": (ACCENT, ":", "v"),
 }
 MAIN = ["A", "B", "C_pet", "C", "D"]
 ABL = ["A", "A_zero", "A_v2", "B", "B_smooth", "B_direct", "B_drift", "B_zero"]
@@ -97,9 +98,9 @@ def fig_paired(df):
         ax.axhline(0, color="black", lw=0.8)
         ax.set_xticks(range(len(pairs)), [f"{a} - {b}" for a, b in pairs])
         ax.set_ylim(-0.55, 0.6)
-        ax.set_ylabel(f"Delta {met} (test; clipped at +/-0.5)")
+        ax.set_ylabel(f"Delta {met}")
         light_grid(ax)
-    axs[0].set_title("Paired basin differences (median: blue bar)")
+    axs[0].set_title("Paired basin differences, test (median: blue bar; clipped at +/-0.5)")
     save(fig, "fig02_paired_differences")
 
 
@@ -112,10 +113,12 @@ def fig_hydrographs(data, preds, basins):
         for c, logy in enumerate([False, True]):
             ax = axs[r, c]
             ax.plot(t, data.arr["q_obs"][i, sl], color="black", lw=1.0, label="observed")
-            for e in ["A", "D"]:
+            for e in ["A", "B", "D"]:
                 if e in preds:
                     col, ls, _ = STYLE[e]
-                    ax.plot(t, preds[e]["Q"][i, sl], color=col, ls=ls, lw=1.0, label=e)
+                    ax.plot(t, preds[e]["Q"][i, sl], color=col, ls=ls, lw=0.9, label=e)
+            ax.xaxis.set_major_locator(matplotlib.dates.MonthLocator(bymonth=[1, 7]))
+            ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%Y-%m"))
             if logy:
                 ax.set_yscale("log")
                 ax.set_ylim(bottom=max(1e-3, np.nanmin(data.arr["q_obs"][i, sl][data.arr["q_obs"][i, sl] > 0]) * 0.3))
@@ -123,7 +126,7 @@ def fig_hydrographs(data, preds, basins):
             ax.tick_params(axis="x", labelsize=6.5)
             if c == 0:
                 ax.set_title(f"{b}  {lab}")
-    axs[0, 0].legend(loc="upper right", ncol=3)
+    axs[0, 0].legend(loc="upper left", ncol=4)
     fig.tight_layout()
     save(fig, "fig03_hydrographs")
 
@@ -178,7 +181,7 @@ def fig_twsa(data, preds):
         g[np.all(~np.isfinite(data.twsa[idx][:, sl]), 0)] = np.nan
         x = per[sl].to_timestamp()
         ax.plot(x, g, color="black", lw=1.0, marker="o", ms=1.8, label="GRACE (basin-sampled mascons)")
-        for e in ["A", "D"]:
+        for e in ["A", "B", "D"]:
             if e not in preds:
                 continue
             tws = pd.DataFrame(preds[e]["TWS"].T, index=data.dates).resample("ME").mean().T.to_numpy()
@@ -189,9 +192,9 @@ def fig_twsa(data, preds):
         ax.set_ylabel("TWSA (mm)")
         ax.set_title(f"HUC2 region {k}: {len(idx)} basins, area-weighted", fontsize=7.5)
         light_grid(ax)
-    fig.tight_layout(rect=(0, 0, 1, 0.975))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper right", ncol=3, bbox_to_anchor=(1.0, 1.0))
+    fig.legend(h, l, loc="upper left", ncol=4, bbox_to_anchor=(0.0, 0.975))
     fig.text(0.01, 0.995, "TWSA: GRACE mascon values sampled at the basins vs model storage anomalies (2004-2009 reference); "
              "a regional consistency check, not basin-scale validation", fontsize=6.5, va="top")
     save(fig, "fig05_twsa_regional")
@@ -282,14 +285,15 @@ def fig_closure(st):
 
 
 def fig_lowflow(df):
-    m = basin_median(df, cols=["FLV", "rec_b_sim", "rec_b_obs", "spell_mean_sim", "spell_mean_obs", "BFI_sim", "BFI_obs"])
+    m = basin_median(df, cols=["LowFlowBias", "rec_b_sim", "rec_b_obs", "spell_mean_sim", "spell_mean_obs", "BFI_sim", "BFI_obs"])
     m["rec_b_err"] = m["rec_b_sim"] - m["rec_b_obs"]
     m["spell_ratio"] = m["spell_mean_sim"] / m["spell_mean_obs"].replace(0, np.nan)
     m["BFI_err"] = m["BFI_sim"] - m["BFI_obs"]
     ex = exps_present(m, MAIN)
     fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.3))
-    for ax, met, lab, ref in zip(axs, ["FLV", "rec_b_err", "spell_ratio", "BFI_err"],
-                                 ["FLV (%)", "Recession b: sim - obs", "Low-flow spell length sim/obs", "BFI: sim - obs"],
+    for ax, met, lab, ref in zip(axs, ["LowFlowBias", "rec_b_err", "spell_ratio", "BFI_err"],
+                                 ["Q bias on obs. low-flow days (%)", "Recession b: sim - obs", "Low-flow spell length sim/obs",
+                                  "BFI: sim - obs"],
                                  [0, 0, 1, 0]):
         vals = [m[m.exp == e][met].replace([np.inf, -np.inf], np.nan).dropna().values for e in ex]
         bp = ax.boxplot(vals, widths=0.55, showfliers=False, patch_artist=True)
@@ -300,8 +304,6 @@ def fig_lowflow(df):
         ax.set_xticks(range(1, len(ex) + 1), ex, fontsize=6.5)
         ax.set_title(lab, fontsize=7)
         light_grid(ax)
-    if "FLV" in m:
-        axs[0].set_ylim(-300, 150)
     fig.tight_layout()
     save(fig, "fig09_lowflow_recession")
 
@@ -330,7 +332,7 @@ def fig_memory(st, data, preds):
             axs[1].plot(data.dates, preds[e]["S_GW"][i], color=col, ls=ls, lw=1.0, label=e)
         axs[1].set_ylabel("Slow store (mm)")
         axs[1].set_title(f"Slow-store storage, basin {b}")
-        axs[1].legend(loc="upper right")
+        axs[1].legend(loc="center right")
         light_grid(axs[1])
     fig.tight_layout()
     save(fig, "fig10_memory")
@@ -393,6 +395,52 @@ def fig_sensitivity():
     save(fig, "fig12_sensitivity")
 
 
+def fig_multioutput(df):
+    """Water-balance trade-off of the multi-output constraint: D-type runs minus C, per basin (test period)."""
+    t = df[df.period == "test"].groupby(["exp", "basin"]).median(numeric_only=True).reset_index()
+    if "C" not in set(t.exp):
+        return
+    c = t[t.exp == "C"].set_index("basin")
+    ex = [e for e in ["D_et", "D_tws", "D"] if e in set(t.exp)]
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    lim = 0
+    for e in ex:
+        d = t[t.exp == e].set_index("basin").loc[c.index]
+        dx, dy = d["ETsim_mm_yr"] - c["ETsim_mm_yr"], d["Qsim_mm_yr"] - c["Qsim_mm_yr"]
+        col, _, mk = STYLE[e]
+        mk = {"D_et": "^", "D_tws": "s", "D": "o"}[e]
+        fc = {"D_et": "white", "D_tws": LIGHT, "D": ACCENT}[e]
+        axs[0].scatter(dx, dy, s=16, marker=mk, facecolor=fc, edgecolor=INK, linewidth=0.5, label=f"{e} - C", zorder=3)
+        lim = max(lim, np.nanmax(np.abs(np.r_[dx, dy])))
+    lim *= 1.1
+    axs[0].plot([-lim, lim], [lim, -lim], color="black", lw=0.7, ls=":")
+    axs[0].text(lim * 0.45, -lim * 0.62, "dQ = -dET", fontsize=6.5)
+    axs[0].axhline(0, color=LIGHT, lw=0.5)
+    axs[0].axvline(0, color=LIGHT, lw=0.5)
+    axs[0].set_xlabel("Change in simulated ET (mm/yr)")
+    axs[0].set_ylabel("Change in simulated Q (mm/yr)")
+    axs[0].set_title("Multi-output constraint vs C (test)")
+    axs[0].legend(loc="upper right")
+    rows = ["C"] + ex
+    mets = [("NSE", "Q\nNSE"), ("PBIAS", "Q bias\n(%)"), ("ET_bias_fluxcom_mm_yr", "ET bias vs\nFLUXCOM\n(mm/yr)"),
+            ("ET_anomNSE_fluxcom", "ET\nanomaly\nNSE"), ("TWSA_r_grace", "TWSA r\n(GRACE)")]
+    tab = np.array([[np.nanmedian(t[t.exp == e][m]) for m, _ in mets] for e in rows])
+    axs[1].axis("off")
+    cell = [[f"{v:.2f}" if abs(v) < 10 else f"{v:.0f}" for v in r] for r in tab]
+    tb = axs[1].table(cellText=cell, rowLabels=rows, colLabels=[l for _, l in mets], loc="center", cellLoc="center")
+    tb.auto_set_font_size(False)
+    tb.set_fontsize(6.5)
+    tb.scale(1, 1.5)
+    for (r_, c_), cl in tb.get_celld().items():
+        cl.set_edgecolor("#cccccc")
+        if r_ == 0:
+            cl.set_text_props(fontweight="bold")
+            cl.set_height(cl.get_height() * 3.0)
+    axs[1].set_title("Basin medians, test WY2002-2005 (seed 1-3 pooled)")
+    fig.tight_layout()
+    save(fig, "fig13_multioutput_tradeoff")
+
+
 def load_preds(exps, seed=1):
     out = {}
     for e in exps:
@@ -428,6 +476,7 @@ def main():
     fig_memory(st, data, preds)
     fig_gradients()
     fig_sensitivity()
+    fig_multioutput(df)
     print("figures in", FIG)
 
 

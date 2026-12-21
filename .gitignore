@@ -9,3 +9,4 @@ outputs/
 ECHO_model/results/echo2/**/predictions.npz
 ECHO_model/results/echo2/smoke/**/*.pt
 ECHO_model/results/echo2/smoke_eval/
+ECHO_model/results/echo2/eval_prelim/
