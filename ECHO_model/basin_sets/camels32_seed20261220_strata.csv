@@ -1,0 +1,11 @@
+stratum,population_eligible,allocated
+rain|arid|forest,15,2
+rain|arid|nonforest,74,4
+rain|humid|forest,146,6
+rain|humid|nonforest,2,1
+rain|transitional|forest,136,6
+rain|transitional|nonforest,86,4
+snow|arid|forest,26,2
+snow|arid|nonforest,16,2
+snow|humid|forest,30,3
+snow|transitional|forest,29,2

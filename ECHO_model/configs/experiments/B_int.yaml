@@ -1,0 +1,5 @@
+name: B_int
+description: "B with static interception capacity c_int * mean LAI (c_int in [0.05, 0.5] mm per unit LAI) instead of INSC in [0.5, 5] mm/d"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: lai_mean, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0}

@@ -1,0 +1,41 @@
+{
+ "config": {
+  "name": "A_zero",
+  "description": "ECHO v1 with its original protocol (zero storage at the start of every 365-day warm-up), common period",
+  "model": "v1",
+  "train": {
+   "epochs": 100,
+   "iters_per_epoch": 18,
+   "batch": 16,
+   "rho": 365,
+   "warm": 365,
+   "lr": 1.0,
+   "adadelta_rho": 0.9,
+   "init": "zero",
+   "cache_every": 5,
+   "spin_cycles": 2
+  },
+  "loss": {
+   "q_alpha": 0.25,
+   "w_et": 0.0,
+   "w_tws": 0.0
+  }
+ },
+ "seed": 1,
+ "train": {
+  "epochs": 2,
+  "iters_per_epoch": 3,
+  "batch": 16,
+  "rho": 365,
+  "warm": 365,
+  "lr": 1.0,
+  "adadelta_rho": 0.9,
+  "init": "zero",
+  "cache_every": 1,
+  "spin_cycles": 2
+ },
+ "model": {
+  "model": "ECHO v1 MultiInv_DynamicSimHydModelSix_Physical_ClosedSnowaSrzSIMHYDSimple",
+  "nmul": 4
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "scenarios": {
+  "B|exact|zero_precipitation": {
+   "max_abs_daily_residual": 5.684341886080802e-14,
+   "cumulative_residual": 1.0724754417879012e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -53.199989597163295,
+   "any_nan": false
+  },
+  "B|exact|zero_storage_zero_input": {
+   "max_abs_daily_residual": 0.0,
+   "cumulative_residual": 0.0,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -200.0,
+   "any_nan": false
+  },
+  "B|exact|extreme_precipitation": {
+   "max_abs_daily_residual": 1.4210854715202004e-13,
+   "cumulative_residual": 1.0087763957500329e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -0.3999999958359126,
+   "any_nan": false,
+   "Q_max": 296.6708033733019,
+   "spill_sum": 298.5
+  },
+  "B|exact|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 1.3855583347321954e-13,
+   "cumulative_residual": 8.744914514746682e-14,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -49.84308576684876,
+   "any_nan": false,
+   "SWE_day150": 750.0,
+   "SWE_end": 0.0,
+   "snowfall_sum_150": 750.0
+  },
+  "B|exact|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 7.815970093361102e-14,
+   "cumulative_residual": 5.92996246724653e-14,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -53.99998699645411,
+   "any_nan": false,
+   "SA_end": 0.0,
+   "GW_end": 0.005139473211758387,
+   "Q_end": 5.19138708258423e-05
+  },
+  "B|exact|random_forcing": {
+   "max_abs_daily_residual": 3.907985046680551e-14,
+   "cumulative_residual": 3.95516952522712e-16,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -130.45759177636756,
+   "any_nan": false
+  },
+  "B|smooth|zero_precipitation": {
+   "max_abs_daily_residual": 1.0658141036401503e-13,
+   "cumulative_residual": 1.7860712908657206e-13,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -53.19998870067616,
+   "any_nan": false
+  },
+  "B|smooth|zero_storage_zero_input": {
+   "max_abs_daily_residual": 1.3205162997584818e-20,
+   "cumulative_residual": 1.917947497174906e-21,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -199.99999992184019,
+   "any_nan": false
+  },
+  "B|smooth|extreme_precipitation": {
+   "max_abs_daily_residual": 1.1368683772161603e-13,
+   "cumulative_residual": 5.912631495519349e-14,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -0.40000000383577117,
+   "any_nan": false,
+   "Q_max": 296.67080891156877,
+   "spill_sum": 298.5000144063312
+  },
+  "B|smooth|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 2.1227464230832993e-13,
+   "cumulative_residual": 1.4345275105784975e-12,
+   "min_flux": -7.453554398395568e-05,
+   "min_state": -7.453543981517658e-05,
+   "max_SA_minus_cap": -49.843106347849755,
+   "any_nan": false,
+   "SWE_day150": 750.0074998610175,
+   "SWE_end": -4.099441637566575e-05,
+   "snowfall_sum_150": 750.0
+  },
+  "B|smooth|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 7.993605777301127e-14,
+   "cumulative_residual": 1.239914272058336e-13,
+   "min_flux": -7.453557714853787e-05,
+   "min_state": -7.453553547936592e-05,
+   "max_SA_minus_cap": -53.99998609977439,
+   "any_nan": false,
+   "SA_end": 6.250000287067736e-08,
+   "GW_end": 0.005139449608876986,
+   "Q_end": 5.191388616458654e-05
+  },
+  "B|smooth|random_forcing": {
+   "max_abs_daily_residual": 7.527312106958561e-14,
+   "cumulative_residual": 2.9719285555049975e-14,
+   "min_flux": -7.453557923042808e-05,
+   "min_state": -7.453554122852039e-05,
+   "max_SA_minus_cap": -121.86059739285155,
+   "any_nan": false
+  },
+  "C|exact|zero_precipitation": {
+   "max_abs_daily_residual": 5.950795411990839e-14,
+   "cumulative_residual": 7.520373213054654e-14,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -52.79999089751789,
+   "any_nan": false
+  },
+  "C|exact|zero_storage_zero_input": {
+   "max_abs_daily_residual": 0.0,
+   "cumulative_residual": 0.0,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -200.0,
+   "any_nan": false
+  },
+  "C|exact|extreme_precipitation": {
+   "max_abs_daily_residual": 1.1368683772161603e-13,
+   "cumulative_residual": 1.8366558274252043e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -1.1199999883405667,
+   "any_nan": false,
+   "Q_max": 297.3744739704353,
+   "spill_sum": 299.6
+  },
+  "C|exact|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 1.438849039914203e-13,
+   "cumulative_residual": 2.119103503783748e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -48.72254328032582,
+   "any_nan": false,
+   "SWE_day150": 750.0,
+   "SWE_end": 0.0,
+   "snowfall_sum_150": 750.0
+  },
+  "C|exact|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 6.039613253960852e-14,
+   "cumulative_residual": 1.0323670087200587e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -53.49998862189736,
+   "any_nan": false,
+   "SA_end": 0.0,
+   "GW_end": 0.005139473211758387,
+   "Q_end": 5.19138708258423e-05
+  },
+  "C|exact|random_forcing": {
+   "max_abs_daily_residual": 2.020605904817785e-14,
+   "cumulative_residual": 4.49293380277993e-15,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -135.2072731792395,
+   "any_nan": false
+  },
+  "C|smooth|zero_precipitation": {
+   "max_abs_daily_residual": 4.973799150320701e-14,
+   "cumulative_residual": 4.421463195569686e-14,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -52.79999000366087,
+   "any_nan": false
+  },
+  "C|smooth|zero_storage_zero_input": {
+   "max_abs_daily_residual": 1.738379510886715e-20,
+   "cumulative_residual": 8.59419976927282e-21,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -199.9999999106688,
+   "any_nan": false
+  },
+  "C|smooth|extreme_precipitation": {
+   "max_abs_daily_residual": 1.7053025658242404e-13,
+   "cumulative_residual": 2.503483531590689e-13,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -1.1199999905273614,
+   "any_nan": false,
+   "Q_max": 297.3744795048034,
+   "spill_sum": 299.6000143951576
+  },
+  "C|smooth|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 2.078337502098293e-13,
+   "cumulative_residual": 1.436272739952262e-12,
+   "min_flux": -7.453554398395568e-05,
+   "min_state": -7.453543981517658e-05,
+   "max_SA_minus_cap": -48.72256452872898,
+   "any_nan": false,
+   "SWE_day150": 750.0074998610175,
+   "SWE_end": -4.099441637566575e-05,
+   "snowfall_sum_150": 750.0
+  },
+  "C|smooth|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 8.348877145181177e-14,
+   "cumulative_residual": 1.3996863021913108e-13,
+   "min_flux": -7.453557714853787e-05,
+   "min_state": -7.453553547936592e-05,
+   "max_SA_minus_cap": -53.49998772787271,
+   "any_nan": false,
+   "SA_end": 7.142858444540686e-08,
+   "GW_end": 0.005139449616420677,
+   "Q_end": 5.1913886240788895e-05
+  },
+  "C|smooth|random_forcing": {
+   "max_abs_daily_residual": 4.1744385725905886e-14,
+   "cumulative_residual": 1.183116105085702e-13,
+   "min_flux": -7.453557923042808e-05,
+   "min_state": -7.453554122852039e-05,
+   "max_SA_minus_cap": -125.19563541886816,
+   "any_nan": false
+  },
+  "A_v2|exact|zero_precipitation": {
+   "max_abs_daily_residual": 7.460698725481052e-14,
+   "cumulative_residual": 7.0457528700274e-14,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -53.19999999999999,
+   "any_nan": false
+  },
+  "A_v2|exact|zero_storage_zero_input": {
+   "max_abs_daily_residual": 0.0,
+   "cumulative_residual": 0.0,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -200.0,
+   "any_nan": false
+  },
+  "A_v2|exact|extreme_precipitation": {
+   "max_abs_daily_residual": 1.021405182655144e-13,
+   "cumulative_residual": 2.8219093728409916e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": 0.0,
+   "any_nan": false,
+   "Q_max": 352.8012883222151,
+   "spill_sum": 248.25000000000006
+  },
+  "A_v2|exact|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 1.2079226507921703e-13,
+   "cumulative_residual": 2.2137847111025621e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -53.6258591377063,
+   "any_nan": false,
+   "SWE_day150": 750.0,
+   "SWE_end": 0.0,
+   "snowfall_sum_150": 750.0
+  },
+  "A_v2|exact|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 3.730349362740526e-14,
+   "cumulative_residual": 1.0691334563538504e-13,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -54.0,
+   "any_nan": false,
+   "SA_end": 7.950922106353719e-23,
+   "GW_end": 0.0049849331547908455,
+   "Q_end": 5.035286014940248e-05
+  },
+  "A_v2|exact|random_forcing": {
+   "max_abs_daily_residual": 3.161360062620133e-14,
+   "cumulative_residual": 2.5234155043296624e-14,
+   "min_flux": 0.0,
+   "min_state": 0.0,
+   "max_SA_minus_cap": -135.508926941278,
+   "any_nan": false
+  },
+  "A_v2|smooth|zero_precipitation": {
+   "max_abs_daily_residual": 7.460698725481052e-14,
+   "cumulative_residual": 1.0538792061254298e-13,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -53.199999193394234,
+   "any_nan": false
+  },
+  "A_v2|smooth|zero_storage_zero_input": {
+   "max_abs_daily_residual": 1.6757024849099235e-19,
+   "cumulative_residual": 1.3791003326667843e-19,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -199.99974997541148,
+   "any_nan": false
+  },
+  "A_v2|smooth|extreme_precipitation": {
+   "max_abs_daily_residual": 1.0835776720341528e-13,
+   "cumulative_residual": 5.193484531318404e-13,
+   "min_flux": -7.453556978731513e-05,
+   "min_state": -7.453551422697433e-05,
+   "max_SA_minus_cap": -1.0061285138363019e-11,
+   "any_nan": false,
+   "Q_max": 352.8012922310817,
+   "spill_sum": 248.2500129579552
+  },
+  "A_v2|smooth|snow_accumulation_then_melt": {
+   "max_abs_daily_residual": 1.8918200339612667e-13,
+   "cumulative_residual": 2.1601421281054745e-12,
+   "min_flux": -7.732868728862757e-05,
+   "min_state": -7.453543981517658e-05,
+   "max_SA_minus_cap": -53.62587781600732,
+   "any_nan": false,
+   "SWE_day150": 750.0074998610175,
+   "SWE_end": -4.099441637566575e-05,
+   "snowfall_sum_150": 750.0
+  },
+  "A_v2|smooth|prolonged_dry_3yr": {
+   "max_abs_daily_residual": 1.4210854715202004e-13,
+   "cumulative_residual": 1.46591845107992e-13,
+   "min_flux": -7.453557714853787e-05,
+   "min_state": -7.453553547936592e-05,
+   "max_SA_minus_cap": -53.999999193199955,
+   "any_nan": false,
+   "SA_end": 0.00022362519224891807,
+   "GW_end": 0.005010077682426392,
+   "Q_end": 5.0102971085828526e-05
+  },
+  "A_v2|smooth|random_forcing": {
+   "max_abs_daily_residual": 4.989758606299688e-14,
+   "cumulative_residual": 1.3635620410568094e-13,
+   "min_flux": -7.453557923042808e-05,
+   "min_state": -7.453554122852039e-05,
+   "max_SA_minus_cap": -133.1713958589059,
+   "any_nan": false
+  }
+ },
+ "gradients": {
+  "B": {
+   "TT": 0.05345426974179013,
+   "CFMAX": 0.0698983784040822,
+   "CFR": 0.0,
+   "CWH": 0.3367275449012631,
+   "INSC": 0.3463994014721465,
+   "CAP": 0.002125336959935676,
+   "AK": 0.04231539544455594,
+   "WP": 1.2463313488631098,
+   "EFMAX": 0.628262899428511,
+   "KF": 0.6716898984993438,
+   "PERC": 0.08490908472941458,
+   "KS": 7.508571794488303
+  },
+  "B_fd": {
+   "CAP": {
+    "autograd": -0.002125336959935676,
+    "finite_diff": -0.002125336960312474
+   },
+   "AK": {
+    "autograd": -0.04231539544455594,
+    "finite_diff": -0.04231539546539764
+   },
+   "WP": {
+    "autograd": -1.2463313488631098,
+    "finite_diff": -1.2463313487920402
+   },
+   "EFMAX": {
+    "autograd": 0.628262899428511,
+    "finite_diff": 0.628262899482479
+   },
+   "KS": {
+    "autograd": 7.508571794488303,
+    "finite_diff": 7.508571804093478
+   },
+   "KF": {
+    "autograd": 0.6716898984993438,
+    "finite_diff": 0.6716898984793218
+   },
+   "PERC": {
+    "autograd": -0.08490908472941458,
+    "finite_diff": -0.0849090847262109
+   },
+   "INSC": {
+    "autograd": 0.3463994014721465,
+    "finite_diff": 0.3463994013852556
+   }
+  },
+  "C": {
+   "TT": 0.0014382908107379534,
+   "CFMAX": 0.024964468594089972,
+   "CFR": 0.0,
+   "CWH": 0.11043376957728133,
+   "C_INT": 0.326966251386221,
+   "CAP": 0.0013780068275159728,
+   "AK": 0.08378707147058652,
+   "WP": 1.1426234041063554,
+   "VEG": 0.14854125698541917,
+   "EFMAX": 0.40284892094425295,
+   "KF": 0.5762837570033287,
+   "PERC": 0.020628840834011983,
+   "KS": 4.881333958976673
+  },
+  "C_fd": {
+   "CAP": {
+    "autograd": -0.0013780068275159728,
+    "finite_diff": -0.001378006826702194
+   },
+   "AK": {
+    "autograd": -0.08378707147058652,
+    "finite_diff": -0.083787071475383
+   },
+   "WP": {
+    "autograd": -1.1426234041063554,
+    "finite_diff": -1.1426234040046168
+   },
+   "EFMAX": {
+    "autograd": 0.40284892094425295,
+    "finite_diff": 0.4028489208884878
+   },
+   "KS": {
+    "autograd": 4.881333958976673,
+    "finite_diff": 4.881333971806789
+   },
+   "KF": {
+    "autograd": 0.5762837570033287,
+    "finite_diff": 0.5762837569922574
+   },
+   "PERC": {
+    "autograd": -0.020628840834011983,
+    "finite_diff": -0.02062884083923559
+   },
+   "VEG": {
+    "autograd": -0.14854125698541917,
+    "finite_diff": -0.14854125690577646
+   },
+   "C_INT": {
+    "autograd": 0.326966251386221,
+    "finite_diff": 0.3269662515736904
+   }
+  },
+  "A_v2": {
+   "TT": 0.1428451433710648,
+   "CFMAX": 0.10986910560090496,
+   "CFR": 0.0,
+   "CWH": 0.22241118481416214,
+   "INSC": 0.33395269271705047,
+   "CAP": 0.002000828542784207,
+   "AK": 0.0479850204310805,
+   "AB": 0.12400819354414735,
+   "WP": 0.723530838881705,
+   "EFMAX": 0.3617654194408526,
+   "KS": 1.8659239119984565,
+   "F_SURF": 0.26296834279944303,
+   "F_INTER": 0.26296834279944303,
+   "F_REC": 0.6135927998653673
+  },
+  "A_v2_fd": {
+   "CAP": {
+    "autograd": -0.002000828542784207,
+    "finite_diff": -0.002000828542292332
+   },
+   "AK": {
+    "autograd": 0.0479850204310805,
+    "finite_diff": 0.04798502040159747
+   },
+   "WP": {
+    "autograd": -0.723530838881705,
+    "finite_diff": -0.7235308387976147
+   },
+   "EFMAX": {
+    "autograd": 0.3617654194408526,
+    "finite_diff": 0.36176541950982966
+   },
+   "KS": {
+    "autograd": 1.8659239119984565,
+    "finite_diff": 1.8659239159335428
+   },
+   "INSC": {
+    "autograd": 0.33395269271705047,
+    "finite_diff": 0.33395269275852496
+   },
+   "AB": {
+    "autograd": -0.12400819354414735,
+    "finite_diff": -0.12400819360269821
+   },
+   "F_REC": {
+    "autograd": -0.6135927998653673,
+    "finite_diff": -0.6135927999029178
+   }
+  }
+ }
+}

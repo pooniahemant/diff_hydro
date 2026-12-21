@@ -1,0 +1,43 @@
+{
+ "config": {
+  "name": "A",
+  "description": "ECHO v1 (unchanged physics, smooth operators, dynamic head, drift regulariser 1e-3), common period and protocol",
+  "model": "v1",
+  "hidden": 64,
+  "nmul": 4,
+  "train": {
+   "epochs": 100,
+   "iters_per_epoch": 18,
+   "batch": 16,
+   "rho": 365,
+   "warm": 365,
+   "lr": 1.0,
+   "adadelta_rho": 0.9,
+   "init": "cache",
+   "cache_every": 5,
+   "spin_cycles": 2
+  },
+  "loss": {
+   "q_alpha": 0.25,
+   "w_et": 0.0,
+   "w_tws": 0.0
+  }
+ },
+ "seed": 2,
+ "train": {
+  "epochs": 100,
+  "iters_per_epoch": 18,
+  "batch": 16,
+  "rho": 365,
+  "warm": 365,
+  "lr": 1.0,
+  "adadelta_rho": 0.9,
+  "init": "cache",
+  "cache_every": 5,
+  "spin_cycles": 2
+ },
+ "model": {
+  "model": "ECHO v1 MultiInv_DynamicSimHydModelSix_Physical_ClosedSnowaSrzSIMHYDSimple",
+  "nmul": 4
+ }
+}

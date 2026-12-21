@@ -1,0 +1,5 @@
+name: A
+description: "EcoHydroGrad v1 (unchanged physics, smooth operators, dynamic head, drift regulariser 1e-3), common period and protocol"
+model: v1
+hidden: 64
+nmul: 4

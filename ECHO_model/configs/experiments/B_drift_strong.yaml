@@ -1,0 +1,5 @@
+name: B_drift_strong
+description: "B with the EcoHydroGrad v1 storage-drift regulariser at weight 1.0 (1000 x v1) to test whether drift penalties suppress multi-year storage memory"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, drift_weight: 1.0}

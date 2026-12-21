@@ -1,0 +1,5 @@
+name: B_n1
+description: "B with a single parameter set per basin (nmul = 1, as in B26): one root-zone bucket, one fast and one slow store"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, nmul: 1}

@@ -1,0 +1,158 @@
+{
+ "config": {
+  "name": "B_int",
+  "description": "B with static interception capacity c_int * mean LAI (c_int in [0.05, 0.5] mm per unit LAI) instead of INSC in [0.5, 5] mm/d",
+  "model": "v2",
+  "step": {
+   "alpha_form": "published",
+   "et_demand": "pet",
+   "et_stress": "logistic",
+   "use_lai_dynamic": false,
+   "interception": "lai_mean",
+   "inaccessible": "fast_slow",
+   "spill_before_et": true
+  },
+  "model_cfg": {
+   "ops": "exact",
+   "capacity_form": "eq4",
+   "capb_max": 1000.0
+  },
+  "train": {
+   "epochs": 100,
+   "iters_per_epoch": 18,
+   "batch": 16,
+   "rho": 365,
+   "warm": 365,
+   "lr": 1.0,
+   "adadelta_rho": 0.9,
+   "init": "cache",
+   "cache_every": 5,
+   "spin_cycles": 2
+  },
+  "loss": {
+   "q_alpha": 0.25,
+   "w_et": 0.0,
+   "w_tws": 0.0
+  }
+ },
+ "seed": 2,
+ "train": {
+  "epochs": 100,
+  "iters_per_epoch": 18,
+  "batch": 16,
+  "rho": 365,
+  "warm": 365,
+  "lr": 1.0,
+  "adadelta_rho": 0.9,
+  "init": "cache",
+  "cache_every": 5,
+  "spin_cycles": 2
+ },
+ "cv_fold": null,
+ "model": {
+  "step": {
+   "alpha_form": "published",
+   "et_demand": "pet",
+   "et_stress": "logistic",
+   "use_lai_dynamic": false,
+   "interception": "lai_mean",
+   "inaccessible": "fast_slow",
+   "spill_before_et": true,
+   "rain_snow_gain": 5.0,
+   "alpha_floor": 0.001
+  },
+  "ops": "exact",
+  "smooth_eps": 0.0001,
+  "capacity_form": "eq4",
+  "capb_max": 1000.0,
+  "ks_range": [
+   0.0001,
+   0.1
+  ],
+  "nmul": 4,
+  "hidden": 64,
+  "route_len": 15,
+  "drift_weight": 0.0,
+  "ak_range": [
+   0.1,
+   10.0
+  ],
+  "ak_scale": "lin",
+  "wp_range": null,
+  "shared": [],
+  "param_specs": [
+   [
+    "TT",
+    -2.5,
+    2.5,
+    "lin"
+   ],
+   [
+    "CFMAX",
+    0.5,
+    10.0,
+    "lin"
+   ],
+   [
+    "CFR",
+    0.0,
+    0.1,
+    "lin"
+   ],
+   [
+    "CWH",
+    0.0,
+    0.2,
+    "lin"
+   ],
+   [
+    "C_INT",
+    0.05,
+    0.5,
+    "lin"
+   ],
+   [
+    "AK",
+    0.1,
+    10.0,
+    "lin"
+   ],
+   [
+    "CAPB",
+    0.0,
+    1000.0,
+    "lin"
+   ],
+   [
+    "EFMAX",
+    0.1,
+    1.0,
+    "lin"
+   ],
+   [
+    "WP",
+    0.01,
+    0.99,
+    "lin"
+   ],
+   [
+    "KF",
+    0.05,
+    0.95,
+    "lin"
+   ],
+   [
+    "PERC",
+    0.1,
+    20.0,
+    "lin"
+   ],
+   [
+    "KS",
+    0.0001,
+    0.1,
+    "log"
+   ]
+  ]
+ }
+}

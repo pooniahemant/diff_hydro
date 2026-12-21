@@ -1,0 +1,155 @@
+{
+ "config": {
+  "name": "A_v2",
+  "description": "ECHO v1 equations re-implemented in the v2 code (exact operators, no dynamic head, no drift term); isolates operator/head effects from equation changes",
+  "model": "v2",
+  "step": {
+   "alpha_form": "preprint",
+   "et_demand": "pet",
+   "et_stress": "linear",
+   "use_lai_dynamic": false,
+   "interception": "static",
+   "inaccessible": "echo_partition",
+   "spill_before_et": false
+  },
+  "model_cfg": {
+   "ops": "exact",
+   "capacity_form": "direct"
+  },
+  "train": {
+   "epochs": 100,
+   "iters_per_epoch": 18,
+   "batch": 16,
+   "rho": 365,
+   "warm": 365,
+   "lr": 1.0,
+   "adadelta_rho": 0.9,
+   "init": "cache",
+   "cache_every": 5,
+   "spin_cycles": 2
+  },
+  "loss": {
+   "q_alpha": 0.25,
+   "w_et": 0.0,
+   "w_tws": 0.0
+  }
+ },
+ "seed": 1,
+ "train": {
+  "epochs": 100,
+  "iters_per_epoch": 18,
+  "batch": 16,
+  "rho": 365,
+  "warm": 365,
+  "lr": 1.0,
+  "adadelta_rho": 0.9,
+  "init": "cache",
+  "cache_every": 5,
+  "spin_cycles": 2
+ },
+ "model": {
+  "step": {
+   "alpha_form": "preprint",
+   "et_demand": "pet",
+   "et_stress": "linear",
+   "use_lai_dynamic": false,
+   "interception": "static",
+   "inaccessible": "echo_partition",
+   "spill_before_et": false,
+   "rain_snow_gain": 5.0,
+   "alpha_floor": 0.001
+  },
+  "ops": "exact",
+  "smooth_eps": 0.0001,
+  "capacity_form": "direct",
+  "capb_max": 1000.0,
+  "ks_range": [
+   0.0001,
+   0.1
+  ],
+  "nmul": 4,
+  "hidden": 64,
+  "route_len": 15,
+  "drift_weight": 0.0,
+  "param_specs": [
+   [
+    "TT",
+    -2.5,
+    2.5,
+    "lin"
+   ],
+   [
+    "CFMAX",
+    0.5,
+    10.0,
+    "lin"
+   ],
+   [
+    "CFR",
+    0.0,
+    0.1,
+    "lin"
+   ],
+   [
+    "CWH",
+    0.0,
+    0.2,
+    "lin"
+   ],
+   [
+    "INSC",
+    0.5,
+    5.0,
+    "lin"
+   ],
+   [
+    "AB",
+    0.5,
+    1.0,
+    "lin"
+   ],
+   [
+    "AK",
+    1.0,
+    10.0,
+    "lin"
+   ],
+   [
+    "CAP",
+    10.0,
+    1500.0,
+    "lin"
+   ],
+   [
+    "EFMAX",
+    0.5,
+    1.0,
+    "lin"
+   ],
+   [
+    "WP",
+    0.3,
+    0.9,
+    "lin"
+   ],
+   [
+    "SUB",
+    0.0,
+    1.0,
+    "lin"
+   ],
+   [
+    "CRAK",
+    0.0,
+    1.0,
+    "lin"
+   ],
+   [
+    "KS",
+    0.003,
+    0.3,
+    "lin"
+   ]
+  ]
+ }
+}

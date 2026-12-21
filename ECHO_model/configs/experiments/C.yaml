@@ -1,0 +1,5 @@
+name: C
+description: "B + dynamic LAI (h(LAI_t) in ET, LAI-scaled interception) + radiation-based demand Rn/lambda (B26 Eq. 5; Rn = FAO-56 from Daymet adjusted to ERA5-Land monthly means)"
+model: v2
+step: {alpha_form: published, et_demand: rn, et_stress: logistic, use_lai_dynamic: true, interception: lai, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0}

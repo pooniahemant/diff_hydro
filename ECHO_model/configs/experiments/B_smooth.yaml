@@ -1,0 +1,5 @@
+name: B_smooth
+description: "B with EcoHydroGrad v1 smooth operators (eps = 1e-4) instead of exact clamp/min"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: smooth, capacity_form: eq4, capb_max: 1000.0}

@@ -1,0 +1,5 @@
+name: B_direct
+description: "B with theta_cap learned directly in [10, 1500] mm (no Eq. 4 vegetation/topography prior)"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: direct}

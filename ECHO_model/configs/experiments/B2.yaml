@@ -1,0 +1,5 @@
+name: B2
+description: "EcoHydroGrad v2 baseline B2 = B_ak (stage 2): B with theta_alpha_k log-uniform on [0.01, 10]. Adopted after blocked cross-validation (EXPERIMENTS.md section 4); official-split results are the B_ak runs"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, ak_range: [0.01, 10.0], ak_scale: log}
