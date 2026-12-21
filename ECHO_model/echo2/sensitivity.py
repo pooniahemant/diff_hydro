@@ -1,4 +1,4 @@
-"""One-at-a-time sensitivity of trained ECHO v2 models.
+"""One-at-a-time sensitivity of trained EcoHydroGrad v2 models.
 
 Each physical parameter is shifted by +/-0.1 in its normalised [0, 1] range (10 % of
 its admissible range) for every basin and component, and the full record is re-run.

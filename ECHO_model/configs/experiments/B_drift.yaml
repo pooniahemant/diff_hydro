@@ -1,5 +1,5 @@
 name: B_drift
-description: "B plus the ECHO v1 storage-drift regulariser (weight 1e-3)"
+description: "B plus the EcoHydroGrad v1 storage-drift regulariser (weight 1e-3)"
 model: v2
 step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
 model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, drift_weight: 0.001}

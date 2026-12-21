@@ -1,4 +1,6 @@
-# ECHO v2 (Blougouras-consistent physics) – documentation index
+# EcoHydroGrad v2 (Blougouras-consistent physics) – documentation index
+
+> **Naming.** The public model name is **EcoHydroGrad** (formerly ECHO). The `ECHO_model/` directory, the `echo2` Python package and archived run files keep their old names for backward compatibility.
 
 Branch `echo2-blougouras-physics`; baseline tagged `echo-v1-baseline` (unchanged code in `echo_model/`).
 
@@ -6,8 +8,8 @@ Branch `echo2-blougouras-physics`; baseline tagged `echo-v1-baseline` (unchanged
 
 | Document | Content |
 |---|---|
-| [AUDIT.md](AUDIT.md) | Equation-by-equation comparison of ECHO v1 with Blougouras et al. (2026), dead parameters (gradient audit), loader defects, groundwater bounds, notes on the reference code |
-| [EQUATIONS.md](EQUATIONS.md) | Every ECHO v2 equation, parameter ranges, changes from v1, approximations |
+| [AUDIT.md](AUDIT.md) | Equation-by-equation comparison of EcoHydroGrad v1 with Blougouras et al. (2026), dead parameters (gradient audit), loader defects, groundwater bounds, notes on the reference code |
+| [EQUATIONS.md](EQUATIONS.md) | Every EcoHydroGrad v2 equation, parameter ranges, changes from v1, approximations |
 | [DATA.md](DATA.md) | Basin selection, data sources and processing, missing or deficient data |
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Experiment definitions, common protocol, reproducibility; §4: stage-2 decision rules (written before the runs) and outcomes |
 | [MODEL_B2_README.md](MODEL_B2_README.md) | B2 for presentations: equations, inputs, outputs, training, corrected equations v1 → v2, figure list |

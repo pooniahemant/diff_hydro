@@ -1,4 +1,4 @@
-# ECHO v1 audit against Blougouras et al. (2026)
+# EcoHydroGrad v1 audit against Blougouras et al. (2026)
 
 Reference: Blougouras, G., et al. (2026). *Spatiotemporal dynamics of active root zone storage revealed from hybrid machine learning.* Water Resources Research, doi:10.1029/2025WR042803 ("B26"), and its Supporting Information ("S").
 
@@ -6,7 +6,7 @@ Baseline: repository `pooniahemant/diff_hydro`, `main` at `88c1cfe`, tagged loca
 
 ## 1. Equation-by-equation comparison
 
-| # | Process | B26 (published) | ECHO v1 (code) | Finding | ECHO v2 (`echo2/physics.py`) |
+| # | Process | B26 (published) | EcoHydroGrad v1 (code) | Finding | EcoHydroGrad v2 (`echo2/physics.py`) |
 |---|---|---|---|---|---|
 | 1 | Snow | Eqs. S1–S3: linear rain/snow ramp between θTsnow and θTrain, degree-day melt θfmt above 0 °C, no liquid storage | HBV routine: sigmoid rain fraction (gain 5), TT, CFMAX × dynamic multiplier, refreezing CFR, holding capacity CWH (rnn.py:368–384) | Richer than B26. States are updated with the smooth `_pos`, so the snow balance does not close exactly. CFMAX is modulated by a dynamic network for snow basins (frac_snow > 0.05). | HBV kept (not a B26 priority). No dynamic multiplier. Every state is updated by its own balance (`snow_step`). |
 | 2 | Interception | Not separated; P_L = rain + melt, ET from net radiation | `INT = min(INSC, min(E0, PL))` with PL = rain + snow release; demand `POT = E0 − INT` (rnn.py:386–388) | Snow release is intercepted as if it were rain. | Rainfall only: `E_int = min(INSC or C_INT·LAI_t, rain, E_pot)`. Soil demand is `E_pot − E_int`, so energy is not counted twice (`eco_step`). |
@@ -37,7 +37,7 @@ Baseline: repository `pooniahemant/diff_hydro`, `main` at `88c1cfe`, tagged loca
 | dynHead output `etgam` | 0 | 0 | Unused |
 | dynHead `partition`, `cfmax`; `simhyd_analysis.dynHead` (warm-up copy) | > 0 | > 0 | Active |
 
-So 5 of the 18 static parameter columns, 2 of the 6 dynamic-head outputs and the whole LSTM branch have no effect on simulated discharge. ECHO v2 has 10 416 (B) to 10 680 (C, D) trainable weights, and every learned parameter has a non-zero gradient (`gradient_audit.json` → `v2`). Autograd agrees with central finite differences to about 1e-9 relative (`physics_tests.json` → `gradients`).
+So 5 of the 18 static parameter columns, 2 of the 6 dynamic-head outputs and the whole LSTM branch have no effect on simulated discharge. EcoHydroGrad v2 has 10 416 (B) to 10 680 (C, D) trainable weights, and every learned parameter has a non-zero gradient (`gradient_audit.json` → `v2`). Autograd agrees with central finite differences to about 1e-9 relative (`physics_tests.json` → `gradients`).
 
 ## 3. Loader defects in the v1 CAMELS pipeline (`echo_model/data.py`)
 
@@ -59,5 +59,5 @@ The code at `github.com/hydroshub/aSrz-hybrid-model` was read but not executed. 
 * α = 0.05 + 0.95·(1 − S)^k with S clamped to [0.01, 0.99], not Eq. 3.
 * The routing kernel is centred, so it is non-causal. θmaxbas enters through a batch maximum and `ceil().long()`, so it has no per-basin effect and no gradient.
 * The parameter network has one hidden layer of 16 units with dropout 0.3; the paper describes two layers of 32.
-* LAI is normalised per training sequence (1st–99th percentile), so the same LAI maps to different h() values in different windows. ECHO v2 normalises per basin over 1995–2014.
+* LAI is normalised per training sequence (1st–99th percentile), so the same LAI maps to different h() values in different windows. EcoHydroGrad v2 normalises per basin over 1995–2014.
 * S_a is not bounded by θcap.

@@ -1,4 +1,4 @@
-"""Audit of which trainable quantities influence outputs (ECHO v1 vs v2), plus a check of the v1 CAMELS loader.
+"""Audit of which trainable quantities influence outputs (EcoHydroGrad v1 vs v2), plus a check of the v1 CAMELS loader.
 
 python -m echo2.gradient_audit -> results/echo2/tests/gradient_audit.json
 """

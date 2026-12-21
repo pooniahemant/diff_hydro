@@ -1,16 +1,18 @@
-# ECHO v2 – configuration B2: model, inputs, outputs, training and corrected equations
+# EcoHydroGrad v2 – configuration B2: model, inputs, outputs, training and corrected equations
+
+> **Naming.** The public model name is **EcoHydroGrad** (formerly ECHO). The `ECHO_model/` directory, the `echo2` Python package and archived run files keep their old names for backward compatibility.
 
 This file describes the recommended model, **B2**. It is written for presentation, so every section can be turned into one slide.
 * Code: `echo2/physics.py` (one daily step) and `echo2/model.py` (parameter network, mixture, routing).
 * Configs: `configs/experiments/B2.yaml` (32 basins) and `configs/experiments/B2_671.yaml` (671 basins).
 * B26 = Blougouras et al. (2026, *Water Resources Research*, doi 10.1029/2025WR042803); S = its Supporting Information.
-* Full derivations: `EQUATIONS.md`. Code audit of ECHO v1: `AUDIT.md`. Results: `RESULTS.md` §11–12.
+* Full derivations: `EQUATIONS.md`. Code audit of EcoHydroGrad v1: `AUDIT.md`. Results: `RESULTS.md` §11–12.
 
 ---
 
 ## 1. The model in one picture
 
-ECHO v2 is a **differentiable hybrid model**:
+EcoHydroGrad v2 is a **differentiable hybrid model**:
 * a neural network maps static basin attributes to physical parameters;
 * a conceptual bucket model, written in PyTorch, turns daily forcing into discharge, ET and storage;
 * the whole chain is trained end-to-end on observed discharge.
@@ -44,7 +46,7 @@ Each basin is simulated by **N = 4 parallel parameter sets** ("components"). The
 |---|---|---|---|
 | Daily forcing | P (mm d⁻¹) | Daymet (CAMELS) | snow, all water input |
 | | T = (T_max + T_min)/2 (°C) | Daymet | rain/snow split, melt |
-| | PET (mm d⁻¹) | Hargreaves, from Daymet (ECHO v1 method) | ET demand E_pot |
+| | PET (mm d⁻¹) | Hargreaves, from Daymet (EcoHydroGrad v1 method) | ET demand E_pot |
 | Static, to the network | 35 CAMELS attributes: climate (p_mean, pet_mean, p_seasonality, frac_snow, aridity, high/low_prec_freq/dur), topography (elev_mean, slope_mean, area_gages2), vegetation (frac_forest, lai_max, lai_diff, gvf_max, gvf_diff, dom_land_cover(_frac), root_depth_50), soil (soil_depth_pelletier/statsgo, soil_porosity, soil_conductivity, max_water_content, sand/silt/clay_frac), geology (geol_1st/2nd_class, glim fractions, carbonate_rocks_frac, geol_porosity, geol_permeability) | CAMELS v2.0 | parameters, routing, mixture weights |
 | Static, to the equations | LAI_mean (m² m⁻²) | NOAA AVHRR LAI CDR, basin mean 1995–2014 | θcap, B26 Eq. 4 |
 | | Slope_z | CAMELS slope_mean, z-scored over the 671 basins | θcap, B26 Eq. 4 |
@@ -90,7 +92,7 @@ Network: 35 → 64 (ReLU) → 64 (ReLU) → 4 × 12 + 2 × 4 + 4 outputs, with 1
 
 The order follows B26 Text S2. Operators are exact: pos(x) = max(x, 0). Every state is updated from its own balance.
 
-**4.1 Snow** (HBV, as in ECHO v1)
+**4.1 Snow** (HBV, as in EcoHydroGrad v1)
 
 $$f_{rain}=\sigma\big(5\,(T-TT)\big),\quad rain=f_{rain}P,\quad snow=P-rain$$
 $$melt=\min\big(CFMAX\cdot pos(T-TT),\ SN+snow\big),\qquad refr=\min\big(CFR\cdot CFMAX\cdot pos(TT-T),\ ML+melt\big)$$
@@ -142,9 +144,9 @@ Diagnostics follow B26:
 
 ---
 
-## 5. Corrected equations: ECHO v1 → ECHO v2 (B2)
+## 5. Corrected equations: EcoHydroGrad v1 → EcoHydroGrad v2 (B2)
 
-| # | Process | ECHO v1 (before) | ECHO v2 / B2 (now) | Why |
+| # | Process | EcoHydroGrad v1 (before) | EcoHydroGrad v2 / B2 (now) | Why |
 |---|---|---|---|---|
 | 1 | Partitioning α | Preprint form α = θαb (1 − S)^θαk, θαb ∈ [0.5, 1], θαk ∈ [1, 10] | Published B26 Eq. 3: α = (1 − S)^θαk. B2 uses θαk ∈ [0.01, 10], log-uniform | The preprint equation was superseded. With θαk ≥ 1, little water could reach the root zone when it was wet. The log range lets the network reach α ≈ 1 (θαk < 0.1); 61–72 % of the weight sat at the old bound (RESULTS §11) |
 | 2 | Root-zone capacity | θcap = 10 + 1490 u, free | B26 Eq. 4: θcapb · LAI/(LAI+3) · (2.5 − σ(slope_z)) | Capacity is tied to vegetation and topography; mean LAI was never used in v1 |
@@ -194,7 +196,7 @@ Derived products, written by `echo2/evaluate.py`:
 
 | Item | Setting |
 |---|---|
-| Loss | RmseLossComb (ECHO v1, unchanged): L = 0.75 · RMSE(Q) + 0.25 · RMSE(log₁₀(√Q + 0.1)); missing observations masked |
+| Loss | RmseLossComb (EcoHydroGrad v1, unchanged): L = 0.75 · RMSE(Q) + 0.25 · RMSE(log₁₀(√Q + 0.1)); missing observations masked |
 | Target | daily discharge only; ET and GRACE are evaluation-only |
 | Samples | random 365-day target windows starting on a month start, inside WY2006–2014, each preceded by a 365-day warm-up (loss not computed on the warm-up) |
 | Initial state | state at the start of the warm-up taken from a gradient-free continuous run from 1995-10-01. Spin-up: WY1996–2001 recycled twice, with the slow store set to steady state after the first cycle. Refreshed every 5 epochs |

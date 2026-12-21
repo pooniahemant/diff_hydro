@@ -5,12 +5,12 @@ usage: python -m echo2.train configs/experiments/B.yaml --seed 1 [--smoke]
 Protocol (identical for all experiments):
 * 32 basins, training WY2006-2014, random 365-day target windows starting on a
   month start, each preceded by a 365-day warm-up inside the training period
-  (ECHO v1: rho = bufftime = 365, batch 16, Adadelta lr = 1).
+  (EcoHydroGrad v1: rho = bufftime = 365, batch 16, Adadelta lr = 1).
 * ``init: cache`` (default): the state at the start of the warm-up is taken from
   a cache produced by a gradient-free continuous run from 1995-10-01 (after a
   recycled spin-up) with the current parameters, refreshed every
   ``cache_every`` epochs.  This lets slow stores carry multi-year memory into
-  training windows.  ``init: zero`` reproduces ECHO v1 (zero storage at the start
+  training windows.  ``init: zero`` reproduces EcoHydroGrad v1 (zero storage at the start
   of each warm-up).
 * No early stopping and no model selection on the test period: the final
   checkpoint is evaluated.

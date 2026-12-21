@@ -284,7 +284,7 @@ def fig_closure(st):
     ax.set_yscale("log")
     ax.set_xticks(range(len(ex)), ex, fontsize=7)
     ax.set_ylabel("|P - ET - Q - dS| over 19 yr (mm)")
-    ax.set_title("Water-balance closure before routing (blue: ECHO v1)")
+    ax.set_title("Water-balance closure before routing (blue: EcoHydroGrad v1)")
     light_grid(ax)
     save(fig, "fig08_closure")
 
@@ -363,7 +363,7 @@ def fig_gradients():
     axs[0].invert_yaxis()
     axs[0].set_xlabel("sum |dL_Q/dW| of weights feeding each output (one batch)")
     axs[0].set_ylim(len(keys) - 0.3, -0.7)
-    axs[0].set_title("ECHO v1: what reaches the discharge loss")
+    axs[0].set_title("EcoHydroGrad v1: what reaches the discharge loss")
     v2 = g["v2"]["D"] if "D" in g["v2"] else g["v2"]["B"]
     k2 = [k for k in v2 if k not in ("staticFeat", "compWeightBias")]
     axs[1].barh(np.arange(len(k2)), [v2[k] for k in k2], color=ACCENT, height=0.6)
@@ -371,7 +371,7 @@ def fig_gradients():
     axs[1].set_xscale("log")
     axs[1].invert_yaxis()
     axs[1].set_xlabel("sum |dL_Q/du| per parameter (one batch)")
-    axs[1].set_title("ECHO v2 (Exp. C/D): every parameter")
+    axs[1].set_title("EcoHydroGrad v2 (Exp. C/D): every parameter")
     for a in axs:
         light_grid(a, "x")
     fig.tight_layout()

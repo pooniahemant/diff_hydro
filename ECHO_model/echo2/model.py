@@ -1,6 +1,6 @@
-"""ECHO v2 model: static attribute -> parameter network + daily process loop + routing.
+"""EcoHydroGrad v2 model: static attribute -> parameter network + daily process loop + routing.
 
-Regionalisation follows ECHO v1 (one MLP over the 35 CAMELS attributes, nmul
+Regionalisation follows EcoHydroGrad v1 (one MLP over the 35 CAMELS attributes, nmul
 parallel parameter sets mixed with learned weights, per-component gamma
 routing).  All physics lives in ``physics.py``.  No neural network output is
 created that does not enter the simulation (see the v1 audit).
@@ -15,7 +15,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from echo_model.rnn import UH_conv, UH_gamma  # identical causal routing to ECHO v1
+from echo_model.rnn import UH_conv, UH_gamma  # identical causal routing to EcoHydroGrad v1
 
 def rows_select(state, basins, nmul):
     """Pick the per-row state of given basins (rows are basin-major: basin*nmul + component)."""
@@ -40,7 +40,7 @@ class ModelConfig:
     nmul: int = 4
     hidden: int = 64
     route_len: int = 15
-    drift_weight: float = 0.0          # ECHO v1 storage-drift regulariser weight (1e-3 in v1); 0 = off
+    drift_weight: float = 0.0          # EcoHydroGrad v1 storage-drift regulariser weight (1e-3 in v1); 0 = off
     ak_range: tuple = (0.1, 10.0)      # theta_alpha_k range (B26 Table 1)
     ak_scale: str = "lin"              # "lin" (B) or "log" (log-uniform mapping)
     wp_range: tuple | None = None      # theta_wp range; None = default of the stress form
@@ -58,16 +58,16 @@ def build_param_specs(cfg: ModelConfig):
     if s.alpha_form == "published":
         specs.append(("AK", cfg.ak_range[0], cfg.ak_range[1], cfg.ak_scale))   # B26 Table 1: [0.1, 10]
     else:
-        specs += [("AB", 0.5, 1.0, "lin"), ("AK", 1.0, 10.0, "lin")]   # B26 preprint / ECHO v1
+        specs += [("AB", 0.5, 1.0, "lin"), ("AK", 1.0, 10.0, "lin")]   # B26 preprint / EcoHydroGrad v1
     if cfg.capacity_form == "eq4":
         specs.append(("CAPB", 0.0, cfg.capb_max, "lin"))
     else:
-        specs.append(("CAP", 10.0, 1500.0, "lin"))        # ECHO v1 range ("no prior" in B26 Sec. 4.3)
+        specs.append(("CAP", 10.0, 1500.0, "lin"))        # EcoHydroGrad v1 range ("no prior" in B26 Sec. 4.3)
     if s.et_stress == "logistic":
         wp = cfg.wp_range or (0.01, 0.99)                                  # B26 Table 1
         specs += [("EFMAX", 0.1, 1.0, "lin"), ("WP", wp[0], wp[1], "lin")]
     else:
-        wp = cfg.wp_range or (0.3, 0.9)                                    # ECHO v1
+        wp = cfg.wp_range or (0.3, 0.9)                                    # EcoHydroGrad v1
         specs += [("EFMAX", 0.5, 1.0, "lin"), ("WP", wp[0], wp[1], "lin")]
     if s.use_lai_dynamic:
         specs.append(("VEG", 0.05, 0.95, "lin"))
@@ -201,7 +201,7 @@ class EchoV2(nn.Module):
         out["recharge_rows_mean"] = comp["recharge"].mean(1, keepdim=True)
         out["captured"] = cap
         aux = torch.zeros((), device=P.device)
-        if self.cfg.drift_weight > 0:   # ECHO v1 storage-drift regulariser (sum over stores of |dS| / sum P)
+        if self.cfg.drift_weight > 0:   # EcoHydroGrad v1 storage-drift regulariser (sum over stores of |dS| / sum P)
             sum_p = torch.clamp(Pr.sum(1, keepdim=True), min=1e-6)
             drift = sum(torch.mean(torch.abs(state[k] - S_start[k]) / sum_p) for k in ["SA", "GW", "SN", "ML"])
             aux = aux + self.cfg.drift_weight * drift
@@ -222,7 +222,7 @@ class EchoV2(nn.Module):
         return out
 
     def route(self, q_comp, rout):
-        """Causal gamma unit hydrograph per component (ECHO v1 ``_route_q``)."""
+        """Causal gamma unit hydrograph per component (EcoHydroGrad v1 ``_route_q``)."""
         T = q_comp.shape[1]
         L = self.cfg.route_len
         rept = max(T, L)

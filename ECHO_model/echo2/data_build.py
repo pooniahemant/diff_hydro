@@ -251,7 +251,7 @@ def build(paths: dict, basin_ids, start: str, end: str, out_dir: Path, lai_stat_
         M["et_fluxcom"][i] = fdf[fdf.basin_id == b].set_index("month")["et_mm_month"].reindex(months).to_numpy()
         M["twsa_grace"][i] = gdf[gdf.basin_id == b].set_index("month")["twsa_mm"].reindex(months).to_numpy()
 
-    # ---- static attributes (ECHO's 35 CAMELS attributes), normalised with 671-basin statistics
+    # ---- static attributes (EcoHydroGrad's 35 CAMELS attributes), normalised with 671-basin statistics
     attr_num = attrs_all[ECHO_ATTR_LST].copy()
     for c in CATEGORICAL:
         attr_num[c] = attr_num[c].astype("category").cat.codes.astype(float)
@@ -292,7 +292,7 @@ def build(paths: dict, basin_ids, start: str, end: str, out_dir: Path, lai_stat_
         "lai_stat_window": list(win),
         "grace_mascons": mascons,
         "units": {
-            "prcp": "mm d-1 (Daymet)", "tmean": "degC (Daymet (tmax+tmin)/2)", "pet_harg": "mm d-1 (Hargreaves, ECHO legacy)",
+            "prcp": "mm d-1 (Daymet)", "tmean": "degC (Daymet (tmax+tmin)/2)", "pet_harg": "mm d-1 (Hargreaves, EcoHydroGrad legacy)",
             "rn_fao": "W m-2 daily mean, FAO-56 from Daymet srad/dayl/tmax/tmin/vp, albedo 0.23",
             "rn": "W m-2 daily mean, rn_fao shifted to ERA5-Land monthly mean Rn (Caravan-derived)",
             "lai": "m2 m-2, NOAA AVHRR LAI CDR basin mean, random-forest gap-filled", "lai_observed": "1 = CDR observation, 0 = gap-filled",

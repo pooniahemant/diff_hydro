@@ -1,24 +1,24 @@
-# ECHO v2 equations
+# EcoHydroGrad v2 equations
 
 Code: `echo2/physics.py` (one daily step), `echo2/model.py` (parameter network, mixing, routing, spin-up). All quantities are in mm and mm d⁻¹ unless stated otherwise. t is the day index. "B26" refers to Blougouras et al. (2026, WRR); "S" refers to their Supporting Information.
 
-Each basin is simulated by N = 4 parallel parameter sets ("components"). Their routed discharge, ET and storages are mixed with softmax weights w_m learned from attributes, as in ECHO v1. All equations below apply per component.
+Each basin is simulated by N = 4 parallel parameter sets ("components"). Their routed discharge, ET and storages are mixed with softmax weights w_m learned from attributes, as in EcoHydroGrad v1. All equations below apply per component.
 
 ## 0. Operators
 
 * `exact` (default): pos(x) = max(x, 0), min(a, b) = minimum. Every outflow is bounded by the water available, and every state is updated from its own balance. Fluxes and states are therefore ≥ 0, and mass closes to round-off (about 1e-13 mm in tests).
-* `smooth` (ECHO v1, ablation B_smooth): pos(x) = ½(x + √(x² + ε²)), ε = 1e-4; min(a, b) = a − pos(a − b). Closure is still exact, because the states are updated from balances. Fluxes and states can, however, be as low as −7.5e-5 mm.
+* `smooth` (EcoHydroGrad v1, ablation B_smooth): pos(x) = ½(x + √(x² + ε²)), ε = 1e-4; min(a, b) = a − pos(a − b). Closure is still exact, because the states are updated from balances. Fluxes and states can, however, be as low as −7.5e-5 mm.
 
-## 1. Snow (ECHO v1 HBV, unchanged equations, balance updates)
+## 1. Snow (EcoHydroGrad v1 HBV, unchanged equations, balance updates)
 
 f_rain = σ(5 (T − TT)); rain = f_rain·P; snowfall = P − rain
 SN₁ = SN + snowfall; melt = min(CFMAX·pos(T − TT), SN₁); SN₂ = SN₁ − melt
 ML₁ = ML + melt; refr = min(CFR·CFMAX·pos(TT − T), ML₁); ML₂ = ML₁ − refr; SN' = SN₂ + refr
 release = min(pos(ML₂ − CWH·SN'), ML₂); ML' = ML₂ − release
 
-*Change from v1:* there is no dynamic CFMAX multiplier, and `pos` is no longer applied to the states. B26 Eqs. S1–S3 use a linear rain/snow ramp and no liquid storage. ECHO's HBV form was retained because the snow routine is not the subject of B26.
+*Change from v1:* there is no dynamic CFMAX multiplier, and `pos` is no longer applied to the states. B26 Eqs. S1–S3 use a linear rain/snow ramp and no liquid storage. EcoHydroGrad's HBV form was retained because the snow routine is not the subject of B26.
 
-## 2. Interception (ECHO element; not in B26)
+## 2. Interception (EcoHydroGrad element; not in B26)
 
 I_cap = INSC (B) or C_INT·LAI_t (C, D), or C_INT·mean LAI (stage-2 option `interception: lai_mean`; static capacity from observed mean LAI)
 E_int = min(I_cap, rain, E_pot)
@@ -45,7 +45,7 @@ Step order (Text S2):
 * α uses the published equation and ranges instead of the preprint's θαb·(1 − S)^θαk.
 * θcap follows Eq. 4 instead of being learned directly.
 * g is evaluated on S̃ (after input) instead of S^{t−1}.
-* The spill happens before ET, so S_a ≤ θcap holds at every point. B26 imposes no such bound (Table 1, "not explicitly imposed"), and their code lets S_a exceed θcap. Spilling before ET is the admissible-bounds choice requested for ECHO v2.
+* The spill happens before ET, so S_a ≤ θcap holds at every point. B26 imposes no such bound (Table 1, "not explicitly imposed"), and their code lets S_a exceed θcap. Spilling before ET is the admissible-bounds choice requested for EcoHydroGrad v2.
 * The floor 10⁻³ prevents an infinite derivative of (1 − S)^k at S = 1 for k < 1.
 
 Diagnostics, defined on the mixture S_a (`evaluate.py`):
@@ -77,7 +77,7 @@ Q = Q_f + Q_s
 
 *Change from v1:* v1 sent I immediately to surface runoff and interflow (no store), and to recharge with K ∈ [0.003, 0.3] d⁻¹ (at most 333 days). It added dynamic partition logits from a per-step network. The v1 form remains as `inaccessible: echo_partition` (A_v2).
 
-## 6. Routing (ECHO v1, unchanged)
+## 6. Routing (EcoHydroGrad v1, unchanged)
 
 Gamma unit hydrograph of 15 days per component, with a = 2.9·u_a and b = 6.5·u_b, normalised to unit sum and applied causally. B26 Eq. S9 uses a centred triangular kernel, which draws on future runoff; it was not adopted. In v2, routing runs over the warm-up and the main period together. The water in transit at the end of the record, Σ Q_unrouted − Σ Q_routed, is reported as a storage term in the routed closure.
 

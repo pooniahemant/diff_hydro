@@ -14,7 +14,7 @@ Build: `python -m echo2.data_build`, then `python -m echo2.data_qa`. Output: `da
 | Variable | Source and processing | Coverage in cache (1995-10-01 … 2014-09-30) |
 |---|---|---|
 | P, T_mean, T_max, T_min, srad, dayl, vp | CAMELS Daymet basin means | complete |
-| PET | Hargreaves, as used by ECHO (`pet_harg/daymet`) | complete |
+| PET | Hargreaves, as used by EcoHydroGrad (`pet_harg/daymet`) | complete |
 | Rn | FAO-56 from Daymet, monthly additive adjustment to ERA5-Land monthly Rn (approximation A-1, EQUATIONS.md §4) | complete |
 | LAI_t | NOAA CDR AVHRR LAI basin means, random-forest gap-filled (existing project product). 64 remaining NaN basin-days are linearly interpolated in time. | see below |
 | Q | USGS daily discharge (cfs) → mm d⁻¹ with `area_gages2`; −999 → NaN | ≥ 96.5 % per basin; the local CAMELS copy ends on 2014-09-30 |

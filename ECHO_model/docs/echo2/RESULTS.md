@@ -1,4 +1,4 @@
-# Results: 32-basin experiments (ECHO v1 vs ECHO v2)
+# Results: 32-basin experiments (EcoHydroGrad v1 vs EcoHydroGrad v2)
 
 Status:
 * Stage 1 (experiments A–D) and stage 2 (fixing B, §11) are complete on the 32 basins.
@@ -164,7 +164,7 @@ The GRACE comparison uses basin-sampled mascon values (28 mascons for 32 basins)
   * LAI is about 70 % gap-filled (smooth), which limits what h(LAI_t) can contribute.
   * Rn is approximated (A-1).
   * There is no SWE target. The local SWE table is quarantined, and any earlier project result that used it should be re-checked.
-* **Structure.** ECHO's HBV snow routine and causal gamma routing were kept instead of B26 Eqs. S1–S3 and S9. Interception remains an ECHO addition. Bounding S_a by θcap (spill before ET) deviates from B26 and from their code. These choices are documented in AUDIT.md and EQUATIONS.md.
+* **Structure.** EcoHydroGrad's HBV snow routine and causal gamma routing were kept instead of B26 Eqs. S1–S3 and S9. Interception remains an EcoHydroGrad addition. Bounding S_a by θcap (spill before ET) deviates from B26 and from their code. These choices are documented in AUDIT.md and EQUATIONS.md.
 * **Identifiability.**
   * θwp and the slowest slow-store time scales are poorly identified.
   * θcap is partly prior-driven.
@@ -172,7 +172,7 @@ The GRACE comparison uses basin-sampled mascon values (28 mascons for 32 basins)
 
 ## 10. Recommendation before scaling to 671 basins
 
-1. Use **B2** (`configs/experiments/B2.yaml`; §11) as the reliable observation-constrained baseline. B2 is ECHO v2 with:
+1. Use **B2** (`configs/experiments/B2.yaml`; §11) as the reliable observation-constrained baseline. B2 is EcoHydroGrad v2 with:
    * the corrected B26 equations;
    * θαk log-uniform on [0.01, 10];
    * Hargreaves demand;
@@ -284,7 +284,7 @@ Pooled 18-year out-of-sample record (WY1997–2014; 2 seeds per fold; seed-mean 
 
 ### 11.4 B2 against A and B (test WY2002–2005, 3 seeds)
 
-| | A (ECHO v1) | B | B2 |
+| | A (EcoHydroGrad v1) | B | B2 |
 |---|---|---|---|
 | NSE (seed range) | 0.704 (0.66–0.74) | 0.707 (0.69–0.73) | 0.699 (0.68–0.72) |
 | KGE / NSE log Q | 0.705 / 0.636 | 0.730 / 0.680 | 0.709 / 0.690 |

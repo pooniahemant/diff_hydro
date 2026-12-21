@@ -1,4 +1,4 @@
-"""Experiment A: ECHO v1 with unchanged physics, run under the common v2 protocol.
+"""Experiment A: EcoHydroGrad v1 with unchanged physics, run under the common v2 protocol.
 
 The wrapped network is ``echo_model.rnn.MultiInv_DynamicSimHydModelSix_Physical_ClosedSnowaSrzSIMHYDSimple``
 built with the flags of ``scripts/run_train.py``.  Its process module, parameter
@@ -117,4 +117,4 @@ class V1Adapter(nn.Module):
         return state
 
     def config_dict(self):
-        return {"model": "ECHO v1 MultiInv_DynamicSimHydModelSix_Physical_ClosedSnowaSrzSIMHYDSimple", "nmul": self.nmul}
+        return {"model": "EcoHydroGrad v1 MultiInv_DynamicSimHydModelSix_Physical_ClosedSnowaSrzSIMHYDSimple", "nmul": self.nmul}

@@ -1,6 +1,6 @@
 """Loss terms.
 
-* Discharge: ECHO v1 ``RmseLossComb`` (alpha = 0.25), unchanged in every experiment.
+* Discharge: EcoHydroGrad v1 ``RmseLossComb`` (alpha = 0.25), unchanged in every experiment.
 * ET (Exp. D): monthly FLUXCOM X-BASE ET.  Per-sample mean removed from model and
   observation before comparison (normalised squared error of anomalies), so the
   term constrains seasonality and month-to-month variability but not the

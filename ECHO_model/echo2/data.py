@@ -63,7 +63,7 @@ class Camels32:
         self.et_gleam_mmd = self.arr["et_gleam"] / self.month_ndays[None, :]
         self.ei_gleam_mmd = self.arr["ei_gleam"] / self.month_ndays[None, :]
         self.twsa = self.arr["twsa_grace"]
-        # ECHO v1 z-score statistics of (P, T, PET) over the training period (used only by the v1 adapter)
+        # EcoHydroGrad v1 z-score statistics of (P, T, PET) over the training period (used only by the v1 adapter)
         tr = self.slice("train")
         s = np.stack([self.arr["prcp"][:, tr], self.arr["tmean"][:, tr], self.arr["pet_harg"][:, tr]], -1).reshape(-1, 3)
         self.v1_norm = (np.nanmean(s, 0).astype(np.float32), np.nanstd(s, 0).astype(np.float32))

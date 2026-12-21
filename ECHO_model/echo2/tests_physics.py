@@ -1,4 +1,4 @@
-"""Numerical and physical tests of the ECHO v2 process model (runnable without pytest).
+"""Numerical and physical tests of the EcoHydroGrad v2 process model (runnable without pytest).
 
 python -m echo2.tests_physics  -> prints a table and writes results/echo2/tests/physics_tests.json
 """
