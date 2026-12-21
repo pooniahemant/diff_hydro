@@ -51,7 +51,7 @@ class StepConfig:
     et_demand: str = "pet"             # "pet": Hargreaves PET; "rn": Rn/lambda (B26 Eq. 5)
     et_stress: str = "logistic"        # "logistic": B26 g(); "linear": ECHO v1 min(S/wp, 1)
     use_lai_dynamic: bool = False      # h(LAI_t) in ET and LAI-scaled interception capacity
-    interception: str = "static"       # "static": INSC (ECHO); "lai": c_int*LAI_t; "none"
+    interception: str = "static"       # "static": INSC (ECHO); "lai_mean": c_int*mean LAI (static); "lai": c_int*LAI_t; "none"
     inaccessible: str = "fast_slow"    # "fast_slow": S4-S8; "echo_partition": ECHO v1 3-way split
     spill_before_et: bool = True       # enforce S_a <= theta_cap before ET (admissible bound)
     rain_snow_gain: float = 5.0
@@ -99,7 +99,7 @@ def eco_step(ops: Ops, cfg: StepConfig, P, T, E_pot, lai_t, lai_n, state, p):
         insc = torch.zeros_like(P)
     elif cfg.interception == "lai":
         insc = p["C_INT"] * lai_t
-    else:
+    else:                                                  # "static" or "lai_mean" (INSC set in the model)
         insc = p["INSC"] * torch.ones_like(P)
     E_int = ops.min(ops.min(insc, fl["rain"]), E_pot)
     PL = fl["rain"] - E_int + fl["snow_release"]          # liquid input P_L (B26 Sec. 2.1)

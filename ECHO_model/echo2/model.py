@@ -41,6 +41,10 @@ class ModelConfig:
     hidden: int = 64
     route_len: int = 15
     drift_weight: float = 0.0          # ECHO v1 storage-drift regulariser weight (1e-3 in v1); 0 = off
+    ak_range: tuple = (0.1, 10.0)      # theta_alpha_k range (B26 Table 1)
+    ak_scale: str = "lin"              # "lin" (B) or "log" (log-uniform mapping)
+    wp_range: tuple | None = None      # theta_wp range; None = default of the stress form
+    shared: tuple = ()                 # parameters shared by all nmul components of a basin (e.g. KF, PERC, KS)
 
 
 def build_param_specs(cfg: ModelConfig):
@@ -49,10 +53,10 @@ def build_param_specs(cfg: ModelConfig):
     specs = [("TT", -2.5, 2.5, "lin"), ("CFMAX", 0.5, 10.0, "lin"), ("CFR", 0.0, 0.1, "lin"), ("CWH", 0.0, 0.2, "lin")]
     if s.interception == "static":
         specs.append(("INSC", 0.5, 5.0, "lin"))
-    elif s.interception == "lai":
+    elif s.interception in ("lai", "lai_mean"):
         specs.append(("C_INT", 0.05, 0.5, "lin"))       # mm per unit LAI (canopy storage ~0.2 mm/LAI)
     if s.alpha_form == "published":
-        specs.append(("AK", 0.1, 10.0, "lin"))            # B26 Table 1
+        specs.append(("AK", cfg.ak_range[0], cfg.ak_range[1], cfg.ak_scale))   # B26 Table 1: [0.1, 10]
     else:
         specs += [("AB", 0.5, 1.0, "lin"), ("AK", 1.0, 10.0, "lin")]   # B26 preprint / ECHO v1
     if cfg.capacity_form == "eq4":
@@ -60,9 +64,11 @@ def build_param_specs(cfg: ModelConfig):
     else:
         specs.append(("CAP", 10.0, 1500.0, "lin"))        # ECHO v1 range ("no prior" in B26 Sec. 4.3)
     if s.et_stress == "logistic":
-        specs += [("EFMAX", 0.1, 1.0, "lin"), ("WP", 0.01, 0.99, "lin")]   # B26 Table 1
+        wp = cfg.wp_range or (0.01, 0.99)                                  # B26 Table 1
+        specs += [("EFMAX", 0.1, 1.0, "lin"), ("WP", wp[0], wp[1], "lin")]
     else:
-        specs += [("EFMAX", 0.5, 1.0, "lin"), ("WP", 0.3, 0.9, "lin")]     # ECHO v1
+        wp = cfg.wp_range or (0.3, 0.9)                                    # ECHO v1
+        specs += [("EFMAX", 0.5, 1.0, "lin"), ("WP", wp[0], wp[1], "lin")]
     if s.use_lai_dynamic:
         specs.append(("VEG", 0.05, 0.95, "lin"))
     if s.inaccessible == "fast_slow":
@@ -88,9 +94,13 @@ class EchoV2(nn.Module):
         self.ops = Ops(cfg.ops, cfg.smooth_eps)
         H = cfg.hidden
         self.staticFeat = nn.Sequential(nn.Linear(nattr, H), nn.ReLU(), nn.Linear(H, H), nn.ReLU())
-        self.staticOut = nn.Linear(H, self.nfea * self.nmul + 2 * self.nmul + self.nmul)
+        # with nmul = 1 there is no mixture: no weight head (a softmax over one value is constant and would
+        # leave trainable weights without any effect on the simulation)
+        self.n_wout = self.nmul if self.nmul > 1 else 0
+        self.staticOut = nn.Linear(H, self.nfea * self.nmul + 2 * self.nmul + self.n_wout)
         self.compStaticBias = nn.Parameter(torch.linspace(-0.15, 0.15, self.nmul).view(1, 1, self.nmul).repeat(1, self.nfea, 1))
-        self.compWeightBias = nn.Parameter(torch.linspace(-0.2, 0.2, self.nmul))
+        if self.n_wout:
+            self.compWeightBias = nn.Parameter(torch.linspace(-0.2, 0.2, self.nmul))
 
     # ------------------------------------------------------------------ parameters
     def parameters_from_attributes(self, attrs, lai_mean, slope_z):
@@ -98,8 +108,14 @@ class EchoV2(nn.Module):
         raw = self.staticOut(self.staticFeat(attrs))
         n0 = self.nfea * self.nmul
         u = torch.sigmoid(raw[:, :n0].view(B, self.nfea, self.nmul) + self.compStaticBias)   # [B, nfea, nmul]
+        if self.cfg.shared:   # one value per basin for these parameters (component mean), e.g. a single aquifer
+            m = torch.tensor([n in self.cfg.shared for n in self.names], device=u.device).view(1, -1, 1)
+            u = torch.where(m, u.mean(-1, keepdim=True).expand_as(u), u)
         rout = torch.sigmoid(raw[:, n0:n0 + 2 * self.nmul]).view(B * self.nmul, 2)
-        wts = F.softmax(raw[:, n0 + 2 * self.nmul:] + self.compWeightBias, dim=-1)           # [B, nmul]
+        if self.n_wout:
+            wts = F.softmax(raw[:, n0 + 2 * self.nmul:] + self.compWeightBias, dim=-1)       # [B, nmul]
+        else:
+            wts = torch.ones(B, 1, device=raw.device, dtype=raw.dtype)
         u_rows = u.permute(0, 2, 1).reshape(B * self.nmul, self.nfea)
         p = self.params_from_u(u_rows, lai_mean, slope_z)
         return p, rout, wts, u_rows
@@ -111,6 +127,8 @@ class EchoV2(nn.Module):
             p[name] = scale_param(u_rows[:, k:k + 1], lo, hi, scale)
         lai_rep = lai_mean.repeat_interleave(self.nmul).view(-1, 1)
         slope_rep = slope_z.repeat_interleave(self.nmul).view(-1, 1)
+        if self.cfg.step.interception == "lai_mean":            # static capacity from observed mean LAI
+            p["INSC"] = p["C_INT"] * lai_rep
         if self.cfg.capacity_form == "eq4":
             fveg = lai_rep / (lai_rep + 3.0)                          # B26 Eq. 4, f_veg
             ftopo = 2.5 - torch.sigmoid(slope_rep)                    # B26 Eq. 4, f_topo

@@ -1,0 +1,5 @@
+name: B_ak
+description: "B with theta_alpha_k log-uniform on [0.01, 10] (B: linear on [0.1, 10], where 60-72 % of component weight sat at the lower bound)"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, ak_range: [0.01, 10.0], ak_scale: log}

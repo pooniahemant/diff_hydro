@@ -1,0 +1,5 @@
+name: B_gw1
+description: "B with the subsurface parameters (KF, PERC, KS) shared by the 4 components: heterogeneous root zone, one aquifer per basin"
+model: v2
+step: {alpha_form: published, et_demand: pet, et_stress: logistic, use_lai_dynamic: false, interception: static, inaccessible: fast_slow, spill_before_et: true}
+model_cfg: {ops: exact, capacity_form: eq4, capb_max: 1000.0, shared: [KF, PERC, KS]}

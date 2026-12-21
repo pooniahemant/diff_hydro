@@ -20,7 +20,7 @@ release = min(pos(ML₂ − CWH·SN'), ML₂); ML' = ML₂ − release
 
 ## 2. Interception (ECHO element; not in B26)
 
-I_cap = INSC (B) or C_INT·LAI_t (C, D)
+I_cap = INSC (B) or C_INT·LAI_t (C, D), or C_INT·mean LAI (stage-2 option `interception: lai_mean`; static capacity from observed mean LAI)
 E_int = min(I_cap, rain, E_pot)
 P_L = rain − E_int + release (liquid input, B26 §2.1)
 
@@ -90,6 +90,14 @@ Routed, over the record:
 ΣP − ΣET − ΣQ_routed − ΔS − S_transit,end = 0
 
 Total storage TWS = SN + ML + S_a + S_f + S_s (channel transit excluded). Monthly anomalies relative to 2004–2009 are compared with GRACE.
+
+## 7b. Stage-2 options (EXPERIMENTS.md §4)
+
+These options are off by default. With them off, B is reproduced exactly.
+* `ak_range`, `ak_scale`: range and mapping of θαk. B: linear on [0.1, 10] (B26 Table 1). B_ak: log-uniform on [0.01, 10]. The equations are unchanged; only the admissible range and the prior density in the network's output space change.
+* `wp_range`: range of θwp. B: [0.01, 0.99] (B26 Table 1). B_wp: [0.3, 0.7], the FAO-56 depletion fraction p = 0.3–0.7. Here θwp = 1 − p, because g(θwp) = 0.99 marks the stress onset.
+* `shared`: parameters given one value per basin (the component mean of the network outputs). With `shared: [KF, PERC, KS]` (B_gw1), the four linear fast/slow store pairs are equivalent to one aquifer fed by the weighted recharge of four root-zone patches.
+* `nmul: 1` (B_n1): one parameter set per basin, as in B26. The mixture-weight head is then removed, because a softmax over one value is constant and its weights would have no effect.
 
 ## 8. Spin-up and initial states
 

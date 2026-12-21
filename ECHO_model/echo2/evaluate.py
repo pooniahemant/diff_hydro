@@ -109,6 +109,53 @@ def recession(q):
     return float(b), float(k)
 
 
+def recession_days(q):
+    """Days used by ``recession``: inside decreasing spells of >= 5 days, first 2 days skipped."""
+    q = np.asarray(q, float)
+    dq = np.diff(q)
+    dec = np.isfinite(dq) & (dq < 0)
+    sel = np.zeros_like(dec)
+    i = 0
+    while i < len(dec):
+        if dec[i]:
+            j = i
+            while j < len(dec) and dec[j]:
+                j += 1
+            if j - i >= 5:
+                sel[i + 2:j] = True
+            i = j
+        else:
+            i += 1
+    return sel
+
+
+def recession_b_on(q, sel):
+    """Recession exponent b of q evaluated on a given day selection (e.g. the observed recession days).
+    Observed USGS low flows are reported with 2-3 significant digits, so flat days break observed
+    spells while a smooth simulation keeps receding; evaluating both on the observed days removes that
+    sampling difference."""
+    q = np.asarray(q, float)
+    dq = np.diff(q)
+    qq, rr = q[:-1][sel], -dq[sel]
+    m = np.isfinite(qq) & np.isfinite(rr) & (qq > 0) & (rr > 0)
+    if m.sum() < 20:
+        return np.nan
+    return float(np.polyfit(np.log(qq[m]), np.log(rr[m]), 1)[0])
+
+
+def low_flow_recession(q, thr, min_run=3):
+    """Median daily recession ratio Q_{t+1}/Q_t on days with q < thr inside >= min_run-day decreasing runs
+    (1 = no recession; e-folding time -1/ln(k) days)."""
+    q = np.asarray(q, float)
+    dq = np.diff(q)
+    dec = np.isfinite(dq) & (dq < 0)
+    run = np.zeros(len(dec), int)
+    for t in range(len(dec)):
+        run[t] = run[t - 1] + 1 if (t and dec[t]) else int(dec[t])
+    m = (run >= min_run) & (q[:-1] < thr) & (q[:-1] > 0)
+    return float(np.median(q[1:][m] / q[:-1][m])) if m.sum() > 20 else np.nan
+
+
 def bfi(q, alpha=0.925, passes=3):
     """Lyne-Hollick baseflow index."""
     q = np.asarray(q, float)
@@ -179,6 +226,9 @@ def evaluate_run(pred, data, name, seed):
             sps, sps_max, nfs = low_flow_spells(s, thr)
             bo, ko = recession(o)
             bs, ks = recession(s)
+            bs_od = recession_b_on(s, recession_days(o))
+            thr_low = np.nanpercentile(o, 30)
+            klo, kls = low_flow_recession(o, thr_low), low_flow_recession(s, np.nanpercentile(s, 30))
             lowdays = np.isfinite(o) & (o <= np.nanpercentile(o, 30))
             lfb = 100 * (s[lowdays].sum() - o[lowdays].sum()) / max(o[lowdays].sum(), 1e-6)
             qm_o = pd.Series(o, index=data.dates[sl]).resample("ME").mean().to_numpy()
@@ -188,6 +238,9 @@ def evaluate_run(pred, data, name, seed):
                      LowFlowBias=float(lfb), NSE_monthly=nse(qm_o, qm_s),
                      spell_mean_obs=spo, spell_mean_sim=sps, spell_max_obs=spo_max, spell_max_sim=sps_max,
                      spell_n_obs=nfo, spell_n_sim=nfs, rec_b_obs=bo, rec_b_sim=bs, rec_k_obs=ko, rec_k_sim=ks,
+                     rec_b_sim_obsdays=bs_od, k_low_obs=klo, k_low_sim=kls,
+                     dry_frac_obs=float(np.nanmean(o < 0.01)), dry_frac_sim=float(np.nanmean(s < 0.01)),
+                     Q05_ratio=float(np.nanpercentile(s, 5) / max(np.nanpercentile(o, 5), 1e-3)),
                      BFI_obs=bfi(o), BFI_sim=bfi(s))
             # ET vs FLUXCOM / GLEAM (monthly, mm/d)
             for src, tab in [("fluxcom", data.et_fluxcom_mmd), ("gleam", data.et_gleam_mmd)]:
@@ -232,6 +285,10 @@ def evaluate_run(pred, data, name, seed):
                 d[k] = float((pred["param_" + k][i] * w).sum())
         if "param_KS" in pred:
             d["slow_store_timescale_d"] = float((w / pred["param_KS"][i]).sum())
+            d["KS_spread_log10"] = float(np.log10(pred["param_KS"][i].max() / pred["param_KS"][i].min()))
+            d["slow_store_timescale_median_d"] = float(np.median(1.0 / pred["param_KS"][i]))
+        if "param_AK" in pred:
+            d["AK_min"] = float(pred["param_AK"][i].min())
         # closure: P - ET - Q_unrouted - dS over the full record, and with routing transit storage
         S = sum(pred[k][i] for k in pred if k.startswith("S_"))
         dS = S[-1] - pred["init_storage"][i]

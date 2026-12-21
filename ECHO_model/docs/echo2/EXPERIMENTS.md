@@ -53,3 +53,65 @@ Every run directory `results/echo2/runs/<name>_s<seed>/` contains:
 * `predictions.npz`, with daily mixed outputs, states and fluxes for 1995-10-01 … 2014-09-30, per-component parameters and mixture weights
 
 Seeds control the network initialisation (torch), batch sampling (numpy `default_rng(seed)`) and window selection. The data cache, basin list and code are versioned on branch `echo2-blougouras-physics`; the ECHO v1 baseline is tagged `echo-v1-baseline`.
+
+## 4. Stage 2: fixing B (decision rules fixed before training)
+
+Diagnosis of B, from the stage-1 predictions:
+* The four mixture components act as parallel aquifers. Within a basin, slow-store time scales 1/k_s range from about 11 days to 26 years (median spread 2.2 orders of magnitude). This mixture of exponentials produces the over-non-linear recessions and a near-constant baseflow floor where the observed river nearly dries up (for example 06440200 and 07315200, zero on 63 % and 79 % of days).
+* Part of the stage-1 recession gap is a measurement artefact. Observed low flows are quantised, so flat days break observed recession spells, while smooth simulations keep receding. Rounding B to 2 significant digits lowers its b from 1.9–2.2 to about 1.5. Evaluated on the observed recession days, it is 1.58–1.81.
+* θαk sits at its lower bound (0.1) for 60–72 % of component weight, and θwp is at or near 0.01 for 26–37 %.
+* The static interception capacity INSC reaches up to 5 mm/d (median about 3 mm/d), against GLEAM E_i bias +98 mm/yr.
+
+New evaluation metrics, added to every run including the old ones:
+* `rec_b_sim_obsdays`: b of the simulation on the observed recession days.
+* `k_low_obs` and `k_low_sim`: median daily recession ratio below the 30th flow percentile.
+* `dry_frac`: fraction of days with Q < 0.01 mm/d.
+* `Q05_ratio`: ratio of simulated to observed 5th-percentile flow.
+
+Round 1: one change at a time relative to B, 3 seeds each, same protocol as §2.
+
+| Config | Single change | Target problem |
+|---|---|---|
+| B_n1 | nmul = 1 (one parameter set per basin, as in B26) | parallel-aquifer artefact; interpretable single bucket |
+| B_gw1 | KF, PERC, KS shared by the 4 components (one aquifer, heterogeneous root zone) | parallel-aquifer artefact |
+| B_ak | θαk log-uniform on [0.01, 10] | θαk bound |
+| B_int | interception capacity c_int · mean LAI, c_int ∈ [0.05, 0.5] mm per unit LAI | excess interception |
+| B_wp | θwp ∈ [0.3, 0.7] (FAO-56 depletion fraction p = 0.3–0.7) | inactive water stress |
+
+Decision rules, fixed before any stage-2 training run:
+1. **Skill safeguard.** On the test period, a change is rejected if:
+   * its seed-mean of 32-basin median NSE or KGE is more than 0.01 below B's; or
+   * the paired Wilcoxon test on per-basin seed-median NSE shows a significant loss (p < 0.05 with a negative median difference).
+2. **Target improvement.** A change that passes rule 1 is adopted only if it moves its target diagnostic toward the observations (paired test where applicable):
+   * B_n1 and B_gw1: |k_low_sim − k_low_obs|, `rec_b_sim_obsdays` − b_obs, LowFlowBias, BFI.
+   * B_ak: fraction of weight at the θαk bound.
+   * B_int: E_i bias against GLEAM.
+   * B_wp: ET anomaly NSE against FLUXCOM **and** GLEAM, both used for evaluation only.
+
+   Changes that pass rule 1 but do not improve their target are not adopted.
+3. **Choice between B_n1 and B_gw1.** If both pass, B_n1 is preferred (simpler, as in B26, one bucket per basin), unless B_gw1 is better on paired NSE with p < 0.05.
+4. **B2.** B2 combines the adopted changes and is trained with 3 seeds on the official split. It must pass rule 1 against B as a combination.
+5. **Blocked cross-validation.** B and B2 are each trained on 3 folds × 2 seeds (`data.CV_BLOCKS`: WY1997–2002, 2003–2008, 2009–2014; train on two blocks, evaluate on the third). The fold test blocks are pooled into an 18-year out-of-sample series. B2 replaces B only if it passes rule 1 on this pooled out-of-sample record as well.
+6. **Invariants.** B2 must keep exact operators, closure to round-off, non-negative states and complete gradients (`tests_physics.py`, `gradient_audit.py`). No deep vadose reservoir and no groundwater uptake are added (reserved by the task).
+
+### Round-1 outcome and round 2 (rule fixed before the round-2 runs)
+
+Round 1 outcome under the rules above: **no single change is adopted.**
+* B_n1, B_gw1, B_int and B_wp fail rule 1.
+* B_ak passes rule 2: weight at the θαk bound falls from 0.61–0.72 to 0.00–0.01, and recession errors are significantly smaller. It fails rule 1 only through the seed-mean of median KGE (0.709 vs 0.730). Its paired NSE and KGE differences are −0.002 (p = 0.25) and 0.000 (p = 0.66).
+* B itself was cross-validated as planned (pooled out-of-sample NSE 0.69).
+
+Round 2 (exploratory, motivated by round 1):
+* B_ak is retrained in the same blocked cross-validation as B (3 folds × 2 seeds, new trainings).
+* It is adopted as B2 only if, on the pooled 18-year out-of-sample record:
+  * it passes rule 1 against B (seed-mean of median NSE and KGE within 0.01 of B's, and no significant paired NSE loss); and
+  * its paired recession errors (|k_low| and |b|) are not worse.
+* Otherwise B remains the baseline.
+* Because B_ak was chosen after seeing round-1 test-period results, any adoption is reported as post hoc.
+
+**Round 2 outcome.** B_ak passes on the pooled out-of-sample record:
+* NSE 0.682 vs 0.690, paired −0.0004 (p = 0.86).
+* KGE 0.765 vs 0.769.
+* Recession errors are significantly smaller, and log-flow NSE is +0.028 (p = 10⁻⁴).
+
+It is adopted, post hoc, as **B2** (`configs/experiments/B2.yaml`, identical to B_ak apart from the name). B2's official-split results are the runs `B_ak_s1–3`; its cross-validation runs are `results/echo2/cv/B_ak_f*_s*`. Details are in RESULTS.md §11.

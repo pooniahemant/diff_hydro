@@ -83,7 +83,10 @@ def v2_audit(data, names=("B", "C", "D"), seed=0):
         g["routing_a"] = float(rout.grad[:, 0].abs().sum())
         g["routing_b"] = float(rout.grad[:, 1].abs().sum())
         g["staticFeat"] = gnorm(model.staticFeat.parameters())
-        g["compWeightBias"] = gnorm([model.compWeightBias])
+        if hasattr(model, "compWeightBias"):
+            g["compWeightBias"] = gnorm([model.compWeightBias])
+        g["n_trainable"] = int(sum(p.numel() for p in model.parameters()))
+        g["n_zero_grad_tensors"] = int(sum(1 for p in model.parameters() if p.grad is None or float(p.grad.abs().sum()) == 0))
         res[nm] = g
     return res
 
@@ -113,7 +116,8 @@ def v1_loader_check():
 
 def main():
     data = Camels32()
-    res = {"v1": v1_audit(data), "v2": v2_audit(data), "v1_loader": v1_loader_check()}
+    stage2 = [n for n in ["B_n1", "B_gw1", "B_ak", "B_int", "B_wp", "B2"] if (ROOT / "configs" / "experiments" / f"{n}.yaml").exists()]
+    res = {"v1": v1_audit(data), "v2": v2_audit(data, names=("B", "C", "D", *stage2)), "v1_loader": v1_loader_check()}
     outdir = ROOT / "results" / "echo2" / "tests"
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "gradient_audit.json").write_text(json.dumps(res, indent=1))

@@ -107,7 +107,7 @@ def run_continuous(model, data, device="cpu", spin_cycles=2):
     return res
 
 
-def train(cfg, out_dir, seed, device="cpu", threads=1, smoke=False):
+def train(cfg, out_dir, seed, device="cpu", threads=1, smoke=False, cv_fold=None):
     torch.set_num_threads(threads)
     seed_all(seed)
     out_dir = Path(out_dir)
@@ -117,11 +117,12 @@ def train(cfg, out_dir, seed, device="cpu", threads=1, smoke=False):
         tc.update(epochs=2, iters_per_epoch=3, cache_every=1)
     data = Camels32()
     model = build_model(cfg, data.arr["attrs_norm"].shape[1]).to(device)
-    (out_dir / "config_resolved.json").write_text(json.dumps({"config": cfg, "seed": seed, "train": tc,
+    (out_dir / "config_resolved.json").write_text(json.dumps({"config": cfg, "seed": seed, "train": tc, "cv_fold": cv_fold,
                                                               "model": model.config_dict()}, indent=1, default=str))
     opt = torch.optim.Adadelta(model.parameters(), lr=tc["lr"], rho=tc["adadelta_rho"])
     rho, warm = tc["rho"], tc["warm"]
-    starts = data.window_starts(warm, rho)
+    mask = data.cv_train_mask(cv_fold) if cv_fold is not None else None
+    starts = data.window_starts(warm, rho, mask)
     rng = np.random.default_rng(seed)
     cache = None
     if tc["init"] == "cache":
@@ -194,11 +195,13 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--cv-fold", type=int, default=None, help="blocked cross-validation fold (0-2), see data.CV_BLOCKS")
     a = ap.parse_args()
     cfg = load_config(a.config)
-    tag = "smoke" if a.smoke else "runs"
-    out = a.out or ROOT / "results" / "echo2" / tag / f"{cfg['name']}_s{a.seed}"
-    train(cfg, out, a.seed, a.device, a.threads, a.smoke)
+    tag = "smoke" if a.smoke else ("cv" if a.cv_fold is not None else "runs")
+    run = f"{cfg['name']}_f{a.cv_fold}_s{a.seed}" if a.cv_fold is not None else f"{cfg['name']}_s{a.seed}"
+    out = a.out or ROOT / "results" / "echo2" / tag / run
+    train(cfg, out, a.seed, a.device, a.threads, a.smoke, a.cv_fold)
 
 
 if __name__ == "__main__":

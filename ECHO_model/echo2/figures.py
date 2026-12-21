@@ -27,7 +27,12 @@ STYLE = {  # experiment -> (colour, linestyle, marker)
     "A": (LIGHT, "-", "o"), "B": (MID, "--", "s"), "C_pet": (MID, ":", "^"), "C": (INK, "-.", "D"), "D": (ACCENT, "-", "v"),
     "A_zero": (LIGHT, ":", "o"), "A_v2": (LIGHT, "--", "x"), "B_smooth": (MID, "-", "+"), "B_direct": (MID, "-.", "s"),
     "B_drift": (MID, ":", "s"), "B_zero": (MID, (0, (1, 3)), "s"), "D_et": (ACCENT, "--", "v"), "D_tws": (ACCENT, ":", "v"),
+    "B2": (ACCENT, "-", "o"), "B_n1": (INK, ":", "^"), "B_gw1": (INK, "--", "v"), "B_ak": (ACCENT, "-", "o"),
+    "B_int": (LIGHT, ":", "+"), "B_wp": (LIGHT, "--", "D"),
 }
+CV_DIR = ROOT / "results" / "echo2" / "cv"
+NEW = "B_ak"                      # B2 = the B_ak configuration (EXPERIMENTS.md section 4)
+LABEL = {"B_ak": "B2 (= B_ak)"}
 MAIN = ["A", "B", "C_pet", "C", "D"]
 ABL = ["A", "A_zero", "A_v2", "B", "B_smooth", "B_direct", "B_drift", "B_zero"]
 
@@ -387,7 +392,7 @@ def fig_sensitivity():
         im = ax.imshow(t.values, cmap="Greys", vmin=0, vmax=0.25, aspect="auto")
         ax.set_yticks(range(len(t)), t.index, fontsize=6.5)
         ax.set_xticks(range(len(cols)), labs, rotation=60, ha="right", fontsize=6.5)
-        ax.set_title(r)
+        ax.set_title("B2 (= B_ak), s1" if r == "B_ak_s1" else r)
         for (a, b), val in np.ndenumerate(t.values):
             if val >= 0.05:
                 ax.text(b, a, f"{val:.2f}", ha="center", va="center", fontsize=5.5, color="white" if val > 0.15 else "black")
@@ -441,6 +446,128 @@ def fig_multioutput(df):
     save(fig, "fig13_multioutput_tradeoff")
 
 
+def fig_stage2_baseflow(st, df, data, preds, new=NEW):
+    """Stage 2: parallel-aquifer artefact in B and its removal."""
+    m = basin_median(df, cols=["k_low_sim", "k_low_obs", "LowFlowBias", "rec_b_sim_obsdays", "rec_b_obs"])
+    ex = exps_present(m, ["A", "B", new])
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.5, 1, 1]})
+    ax = axs[0]
+    order = np.argsort([np.median(1 / preds["B"]["param_KS"][i]) for i in range(data.nb)]) if "B" in preds else range(data.nb)
+    for x, i in enumerate(order):
+        for e, mk, col, dx in [("B", "o", LIGHT, -0.15), (new, "D", ACCENT, 0.15)]:
+            if e not in preds:
+                continue
+            ks, w = preds[e]["param_KS"][i], preds[e]["weights"][i]
+            ax.scatter(np.full(len(ks), x + dx), 1 / ks / 365.25, s=6 + 40 * w, marker=mk, facecolor="none" if e == "B" else col,
+                       edgecolor=col, lw=0.7, label=LABEL.get(e, e) if x == 0 else None)
+    ax.set_yscale("log")
+    ax.set_xticks([])
+    ax.set_xlabel("32 basins (sorted by B's median 1/k_s)")
+    ax.set_ylabel("Slow-store time scale 1/k_s (yr)")
+    ax.set_title("a  Slow store of each component")
+    ax.legend(loc="upper left", title="marker size = weight", title_fontsize=6.5, frameon=True, framealpha=1.0,
+              edgecolor="white", markerscale=0.8)
+    light_grid(ax)
+    ax = axs[1]
+    for e in ex:
+        g = m[m.exp == e]
+        c, _, mk = STYLE[e]
+        ax.scatter(g["k_low_obs"], g["k_low_sim"], s=12, marker=mk, facecolor="none" if e != new else c, edgecolor=c, lw=0.8,
+                   label=LABEL.get(e, e))
+    lo = 0.85
+    ax.plot([lo, 1], [lo, 1], color="black", lw=0.7)
+    ax.set_xlim(lo, 1)
+    ax.set_ylim(lo, 1)
+    ax.set_xlabel("Observed low-flow recession ratio")
+    ax.set_ylabel("Simulated")
+    ax.set_title("b  Q(t+1)/Q(t) below Q30")
+    ax.legend(loc="lower right")
+    light_grid(ax, "both")
+    ax = axs[2]
+    vals = [m[m.exp == e]["LowFlowBias"].clip(-100, 400).values for e in ex]
+    bp = ax.boxplot(vals, widths=0.55, showfliers=False, patch_artist=True)
+    for k, e in enumerate(ex):
+        bp["boxes"][k].set(facecolor="white")
+        bp["medians"][k].set(color=ACCENT if e == new else INK, lw=1.6)
+    ax.axhline(0, color="black", lw=0.7)
+    ax.set_xticks(range(1, len(ex) + 1), [LABEL.get(e, e).replace(" (", "\n(") for e in ex], fontsize=6.5)
+    ax.set_title("c  Q bias on obs. low-flow days (%)")
+    light_grid(ax)
+    fig.tight_layout()
+    save(fig, "fig14_stage2_baseflow")
+
+
+def fig_round1(df):
+    """Stage 2, round 1: paired per-basin differences of each single change relative to B (test period)."""
+    from scipy.stats import wilcoxon
+    t = df[df.period == "test"].groupby(["exp", "basin"]).median(numeric_only=True)
+    t["abs_klow_err"] = (t["k_low_sim"] - t["k_low_obs"]).abs()
+    t["abs_b_err"] = (t["rec_b_sim_obsdays"] - t["rec_b_obs"]).abs()
+    t["abs_Ei_bias_gleam"] = t["Ei_bias_gleam_mm_yr"].abs()
+    variants = [e for e in ["B_n1", "B_gw1", "B_ak", "B_int", "B_wp"] if e in t.index.get_level_values(0)]
+    panels = [("NSE", "NSE", 1), ("KGE", "KGE", 1), ("logNSE", "NSE log Q", 1),
+              ("abs_b_err", "Recession b\nerror", -1), ("abs_klow_err", "Low-flow\nrecession error", -1),
+              ("abs_Ei_bias_gleam", "|E_i bias| vs\nGLEAM (mm/yr)", -1)]
+    fig, axs = plt.subplots(1, len(panels), figsize=(7.2, 2.3), sharey=True)
+    for ax, (met, lab, sign) in zip(axs, panels):
+        for k, e in enumerate(variants):
+            d = (t.loc[e][met] - t.loc["B"][met]).dropna()
+            q25, q50, q75 = np.percentile(d, [25, 50, 75])
+            p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
+            better = sign * q50 > 0
+            col = ACCENT if (p < 0.05 and better) else (INK if p < 0.05 else LIGHT)
+            ax.plot([q25, q75], [k, k], color=col, lw=1.2)
+            ax.plot(q50, k, marker="o", ms=4.5, color=col, mfc=col if p < 0.05 else "white")
+        ax.axvline(0, color="black", lw=0.7)
+        ax.set_title(lab, fontsize=6.8)
+        ax.tick_params(axis="x", labelsize=6)
+        light_grid(ax, "x")
+    axs[0].set_yticks(range(len(variants)), variants)
+    axs[0].invert_yaxis()
+    fig.text(0.01, -0.06, "Paired difference to B per basin (median and IQR; 32 basins; test WY2002-2005). Skill panels: higher is better; "
+             "error panels: lower is better.\nFilled: Wilcoxon p < 0.05. Blue: significant improvement; black: significant deterioration; "
+             "grey: not significant.", fontsize=6.5, ha="left")
+    fig.tight_layout()
+    save(fig, "fig16_stage2_round1")
+
+
+def fig_cv(new=NEW):
+    f = EVAL / "cv_metrics_basin.csv"
+    if not f.exists():
+        return
+    cv = pd.read_csv(f, dtype={"basin": str})
+    m = cv.groupby(["exp", "basin"]).median(numeric_only=True).reset_index()
+    ex = exps_present(m, ["B", new])
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.5))
+    for ax, met, lab, ttl in zip(axs[:2], ["NSE", "logNSE"], ["NSE", "NSE of log Q"], ["a  NSE", "b  NSE of log Q"]):
+        for e in ex:
+            v = np.sort(m[m.exp == e][met].clip(lower=-1).values)
+            c, ls, _ = STYLE[e]
+            ax.plot(v, np.arange(1, len(v) + 1) / len(v), color=c, ls=ls, label=LABEL.get(e, e))
+        ax.set_xlim(-0.5, 1)
+        ax.set_xlabel(lab)
+        ax.set_title(ttl)
+        light_grid(ax, "both")
+    axs[0].set_ylabel("Fraction of 32 basins")
+    axs[0].legend(loc="upper left")
+    fig.text(0.01, -0.03, "Pooled out-of-sample record WY1997-2014: each 6-year block simulated by the fold model that did not "
+             "train on it (median over 2 seeds per basin).", fontsize=6.5, ha="left")
+    ax = axs[2]
+    for k, e in enumerate(ex):   # seed-mean of 32-basin medians (the discharge convention of RESULTS.md)
+        med = [cv[cv.exp == e].groupby("seed")[f"NSE_fold{j}"].median().mean() for j in range(3)]
+        c, _, mk = STYLE[e]
+        ax.plot(np.arange(3) + (k - 0.5) * 0.15, med, marker=mk, ls="none", color=c, label=LABEL.get(e, e))
+    ax.set_xticks(range(3), ["WY1997-\n2002", "WY2003-\n2008", "WY2009-\n2014"], fontsize=6.5)
+    ax.set_ylabel("Median NSE on held-out block\n(seed mean)")
+    ax.set_ylim(0.5, 0.8)
+    ax.set_xlim(-0.5, 2.5)
+    ax.legend(loc="lower right")
+    ax.set_title("c  Per held-out block")
+    light_grid(ax)
+    fig.tight_layout()
+    save(fig, "fig15_cv")
+
+
 def load_preds(exps, seed=1):
     out = {}
     for e in exps:
@@ -454,7 +581,7 @@ def main():
     data = Camels32()
     df = pd.read_csv(EVAL / "metrics_basin.csv", dtype={"basin": str})
     st = pd.read_csv(EVAL / "storage_params_closure.csv", dtype={"basin": str})
-    preds = load_preds(["A", "B", "B_drift", "B_zero", "C", "D"])
+    preds = load_preds(["A", "B", "B_drift", "B_zero", "C", "D", NEW])
     attrs = pd.read_csv(ROOT / "basin_sets" / "camels32_seed20261220_attributes.csv", dtype={"basin_id": str}).rename(columns={"basin_id": "gauge_id"})
     attrs["gauge_id"] = attrs["gauge_id"].str.zfill(8)
     a = attrs.set_index("gauge_id")
@@ -477,6 +604,10 @@ def main():
     fig_gradients()
     fig_sensitivity()
     fig_multioutput(df)
+    if NEW in preds:
+        fig_stage2_baseflow(st, df, data, preds)
+    fig_round1(df)
+    fig_cv()
     print("figures in", FIG)
 
 

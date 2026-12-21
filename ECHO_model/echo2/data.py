@@ -22,6 +22,10 @@ PERIODS = {
     "test": ("2001-10-01", "2005-09-30"),
     "train": ("2005-10-01", "2014-09-30"),
 }
+# Blocked cross-validation (fixed, contiguous 6-water-year blocks; Q is complete in WY1996-2014).  Fold k
+# trains on the other two blocks and is evaluated on block k.  The state cache still runs over the
+# whole record, but it uses forcing only, so no test-block discharge enters training.
+CV_BLOCKS = [("1996-10-01", "2002-09-30"), ("2002-10-01", "2008-09-30"), ("2008-10-01", "2014-09-30")]
 DEFAULT_CACHE = Path(__file__).resolve().parents[1] / "data_cache" / "camels32"
 
 
@@ -76,11 +80,26 @@ class Camels32:
         a, b = PERIODS[period]
         return slice(self.idx(a), self.idx(b) + 1)
 
-    def window_starts(self, warm, rho):
+    def window_starts(self, warm, rho, train_mask=None):
         """Month-start day indices t0 such that the warm-up [t0-warm, t0) and the target window [t0, t0+rho)
-        both lie inside the training period."""
+        both lie inside the training period.  With ``train_mask`` (bool per day, cross-validation) the
+        target window must lie on training days only; the warm-up only needs forcing (t0 - warm >= 0)."""
+        if train_mask is not None:
+            return np.array([t for t in self.month_first if t - warm >= 0 and t + rho <= self.nt
+                             and train_mask[t:t + rho].all()])
         tr = self.slice("train")
         return np.array([t for t in self.month_first if t - warm >= tr.start and t + rho <= tr.stop])
+
+    def cv_block(self, k):
+        a, b = CV_BLOCKS[k]
+        return slice(self.idx(a), self.idx(b) + 1)
+
+    def cv_train_mask(self, k):
+        m = np.zeros(self.nt, bool)
+        for j in range(len(CV_BLOCKS)):
+            if j != k:
+                m[self.cv_block(j)] = True
+        return m
 
     def complete_months(self, t0, t1):
         """Month indices fully contained in [t0, t1) and their (start, stop) day offsets relative to t0."""
